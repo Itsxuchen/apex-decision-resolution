@@ -1,8 +1,6 @@
 # Decision Resolution and Principled Abstention in APEX
 ## A task-aligned expert-audit protocol for deciding which leaderboard gaps are resolvable
 
-**Mercor Research Fellowship — APEX | Focus: rubric design, human–model grading agreement, cost-adjusted scoring**
-
 ### Problem
 
 APEX scores models by grading task-specific criteria. Judge validity is established one criterion at a time; leaderboard decisions rest on pairwise comparisons across whole tasks. APEX-Agents reports a 98.5%-accurate judge and rightly notes that its 1.0-point top gap is not significant; APEX-Accounting adds three independent experts per criterion and multiplicity-controlled paired tests ([Vidgen et al., 2026](https://arxiv.org/abs/2601.14242); [Benchek et al., 2026](https://arxiv.org/abs/2607.27189)). The open question is not whether to add humans:
@@ -15,13 +13,15 @@ The deliverable is a decision certificate: the paired gap, its interval, the exp
 
 Prediction-powered inference ([Angelopoulos et al., 2023](https://arxiv.org/abs/2301.09633); [Fisch et al., 2024](https://proceedings.neurips.cc/paper_files/paper/2024/hash/c9fcd02e6445c7dfbad6986abee53d0d-Abstract-Conference.html)) and selective-audit best-arm methods ([Ao et al., 2026](https://arxiv.org/abs/2601.21471)) already combine machine predictions with sampled human labels. My contribution is not another estimator but a protocol that aligns audit unit, estimator, and decision rule on one whole-task comparison, treating the expert reference as a measurement rather than an oracle.
 
+**Reproducibility:** [github.com/jy01294776/apex-decision-resolution](https://github.com/jy01294776/apex-decision-resolution).
+
 **Criterion accuracy does not certify task decisions.** Across four complete RuVerBench ([Peng et al., 2026](https://arxiv.org/abs/2606.29920)) judge×domain runs (4,916 criterion judgments), task-verdict disagreement ranged from 3.5% to 19.5%. On DeepResearch, a judge with 93.1% balanced accuracy inflated Pass@1 by **+2.11 points** over the released reference; APEX-Agents' reported top gap is 1.0 point. Not an estimate of APEX bias (different reference), but evidence that task-level distortion can exceed adjudicated gaps.
 
 **Published fields do not identify the correction.** Criterion-level success rates bound an all-criteria-met probability only within Fréchet–Hoeffding limits unless within-task dependence is known. Even with APEX-Agents' strong published validation (208 TP, 4 FN, 7 FP, 528 TN), a feasibility analysis leaves six of seven adjacent leaderboard orderings unidentified — because within-task dependence is not among the published fields. Not a rank reversal; a statement of which task-linked records or audits would close the gap.
 
 **Audit budget, not audit strategy, binds close gaps.** For paired task outcomes, the model gap cannot exceed the fraction of tasks *q* on which the two models differ. With N=480, *q*=10%, and a 1-point practical margin, a 40% audit needs a ~7.9-point expert-reference gap for 80% correct resolution — and on public data no selective-audit design has beaten paired SRS at two adjacent budgets after coverage matching. Published judge-score gaps cannot be substituted for expert-reference gaps; pair discordance must be measured first, which is Aim 1's job.
 
-![Same criterion labels, different metric-specific distortion (left); task-verdict disagreement across four judge×domain runs (right).](../artifacts/figures/fellowship_aggregation_comparison.png)
+![Observed task-verdict disagreement across four RuVerBench judge-by-domain populations (left); the proposed budget-to-resolution product (right).](../artifacts/figures/fellowship_problem_resolution.png)
 
 ### Twelve-week core
 
