@@ -1,0 +1,904 @@
+{
+  "decision_framework": {
+    "alpha": 0.05,
+    "decision_regions": {
+      "A_better": "L_Delta > delta_0",
+      "B_better": "U_Delta < -delta_0",
+      "equivalent": "[L_Delta,U_Delta] is contained in [-delta_0,+delta_0]",
+      "unresolved": "otherwise"
+    },
+    "directional_error_targets": {
+      "A_better": "P(declare A better when Delta <= delta_0) <= alpha",
+      "B_better": "P(declare B better when Delta >= -delta_0) <= alpha",
+      "equivalent": "P(declare equivalent when |Delta| > delta_0) <= alpha"
+    },
+    "unified_implication": "If C has uniform coverage P(Delta in C) >= 1-alpha under the declared sampling design, every incorrect non-unresolved declaration implies Delta is not in C; hence P(any wrong resolved declaration) <= alpha.",
+    "equivalence_note": "Requiring a two-sided 1-alpha confidence interval to fit inside the equivalence band is conservative relative to the conventional alpha-level TOST construction.",
+    "sequential_note": "Repeatedly inspecting pointwise intervals and stopping at the first resolved look does not preserve this guarantee. Use one pre-specified terminal budget, an alpha-spending plan over fixed looks, or an anytime-valid confidence sequence.",
+    "evidence_classes": {
+      "exact_design_based": "A finite-population interval whose coverage is proved uniformly under the registered probability-sampling design transfers the alpha guarantee to the four-state decision.",
+      "empirical_coverage_gate": "Monte Carlo coverage in 93%-97% with an outer interval containing 95% is a screening criterion, not a mathematical or prospective coverage guarantee."
+    }
+  },
+  "expert_reference": {
+    "observed_panel_estimand": "Delta^(3,obs): paired benchmark gap after the pre-specified majority vote of the three experts actually assigned to every audited criterion.",
+    "protocol_replication_estimand": "The distribution of Delta^(3,P) and the final decision over a fresh three-expert panel P sampled from the registered qualified-expert population.",
+    "stability_target": "P_Pnew{Decision^(3,Pnew) differs from Decision^(3,observed)} and the corresponding panel-to-panel variance in the paired gap.",
+    "design": "Use one primary three-expert panel on all audited tasks and assign a probability sample of tasks to an independent second three-expert panel; retain individual labels, panel identifiers, expert identifiers, time, and pre-adjudication responses.",
+    "identification_boundary": "One observed three-person majority can measure within-panel disagreement but cannot nonparametrically identify fresh-panel decision stability. The repeat-panel subset and a declared expert-population/exchangeability assumption are required.",
+    "variance_boundary": "Task, judge, expert-panel, and agent-run uncertainty are variance facets with interactions and covariances; they must not be added as four scalar uncertainties without an orthogonality model."
+  },
+  "cost_resolution": {
+    "primary_cost_unit": "observed expert minutes, converted to dollars using recorded rates",
+    "components": [
+      "independent expert labeling time",
+      "adjudication time when invoked",
+      "quality-control and rework time",
+      "judge/API cost and wall-clock latency reported separately"
+    ],
+    "target": "C_star is the minimum measured expert cost among pre-specified budgets at which a method makes a valid non-unresolved decision and passes bias, coverage, and reference-stability gates. If no budget qualifies, the result remains unresolved.",
+    "sequential_boundary": "A data-dependent first-crossing cost is valid only with an alpha-spending design or an anytime-valid confidence sequence; pointwise confidence intervals are insufficient."
+  },
+  "coverage_width": {
+    "status": "retrospective coverage-width diagnostic",
+    "population_tasks": 284,
+    "n_calibration": 128,
+    "n_evaluation": 156,
+    "n_splits": 20,
+    "n_rep_per_split": 750,
+    "rows": [
+      {
+        "budget_frac": 0.1,
+        "method": "human_srs_exact",
+        "nominal_coverage": 0.8,
+        "empirical_coverage": 0.9395333333333333,
+        "mean_ci_width_pp": 22.002051282051283,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.1,
+        "method": "human_srs_exact",
+        "nominal_coverage": 0.85,
+        "empirical_coverage": 0.9601333333333333,
+        "mean_ci_width_pp": 24.271196581196584,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.1,
+        "method": "human_srs_exact",
+        "nominal_coverage": 0.875,
+        "empirical_coverage": 0.967,
+        "mean_ci_width_pp": 25.130299145299144,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.1,
+        "method": "human_srs_exact",
+        "nominal_coverage": 0.9,
+        "empirical_coverage": 0.9762666666666666,
+        "mean_ci_width_pp": 26.902606837606836,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.1,
+        "method": "human_srs_exact",
+        "nominal_coverage": 0.925,
+        "empirical_coverage": 0.9866,
+        "mean_ci_width_pp": 28.477905982905977,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.1,
+        "method": "human_srs_exact",
+        "nominal_coverage": 0.94,
+        "empirical_coverage": 0.9876666666666667,
+        "mean_ci_width_pp": 29.668675213675215,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.1,
+        "method": "human_srs_exact",
+        "nominal_coverage": 0.95,
+        "empirical_coverage": 0.9876666666666667,
+        "mean_ci_width_pp": 30.80713675213675,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.1,
+        "method": "human_srs_exact",
+        "nominal_coverage": 0.96,
+        "empirical_coverage": 0.9887333333333334,
+        "mean_ci_width_pp": 32.12696581196581,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.1,
+        "method": "human_srs_exact",
+        "nominal_coverage": 0.97,
+        "empirical_coverage": 0.9919333333333333,
+        "mean_ci_width_pp": 33.537393162393165,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.1,
+        "method": "human_srs_exact",
+        "nominal_coverage": 0.98,
+        "empirical_coverage": 0.9942,
+        "mean_ci_width_pp": 35.579786324786326,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.1,
+        "method": "human_srs_exact",
+        "nominal_coverage": 0.99,
+        "empirical_coverage": 0.9984,
+        "mean_ci_width_pp": 38.86816239316238,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.1,
+        "method": "human_srs_exact",
+        "nominal_coverage": 0.995,
+        "empirical_coverage": 0.9991333333333333,
+        "mean_ci_width_pp": 41.94529914529915,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.1,
+        "method": "human_srs_exact",
+        "nominal_coverage": 0.999,
+        "empirical_coverage": 0.9998,
+        "mean_ci_width_pp": 48.1218376068376,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.1,
+        "method": "strat_ppi",
+        "nominal_coverage": 0.8,
+        "empirical_coverage": 0.8434,
+        "mean_ci_width_pp": 11.76780276891213,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.1,
+        "method": "strat_ppi",
+        "nominal_coverage": 0.85,
+        "empirical_coverage": 0.8626,
+        "mean_ci_width_pp": 13.665588249359384,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.1,
+        "method": "strat_ppi",
+        "nominal_coverage": 0.875,
+        "empirical_coverage": 0.8868666666666667,
+        "mean_ci_width_pp": 14.911934171752375,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.1,
+        "method": "strat_ppi",
+        "nominal_coverage": 0.9,
+        "empirical_coverage": 0.9091333333333333,
+        "mean_ci_width_pp": 16.50620794051625,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.1,
+        "method": "strat_ppi",
+        "nominal_coverage": 0.925,
+        "empirical_coverage": 0.931,
+        "mean_ci_width_pp": 18.714667218925474,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.1,
+        "method": "strat_ppi",
+        "nominal_coverage": 0.94,
+        "empirical_coverage": 0.9414,
+        "mean_ci_width_pp": 20.58508597401751,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.1,
+        "method": "strat_ppi",
+        "nominal_coverage": 0.95,
+        "empirical_coverage": 0.9431333333333334,
+        "mean_ci_width_pp": 22.24300643537373,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.1,
+        "method": "strat_ppi",
+        "nominal_coverage": 0.96,
+        "empirical_coverage": 0.9558666666666666,
+        "mean_ci_width_pp": 24.467073371715927,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.1,
+        "method": "strat_ppi",
+        "nominal_coverage": 0.97,
+        "empirical_coverage": 0.9620666666666666,
+        "mean_ci_width_pp": 27.728693766326888,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.1,
+        "method": "strat_ppi",
+        "nominal_coverage": 0.98,
+        "empirical_coverage": 0.9753333333333334,
+        "mean_ci_width_pp": 33.326324638098164,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.1,
+        "method": "strat_ppi",
+        "nominal_coverage": 0.99,
+        "empirical_coverage": 0.9855333333333334,
+        "mean_ci_width_pp": 47.04208665956606,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.1,
+        "method": "strat_ppi",
+        "nominal_coverage": 0.995,
+        "empirical_coverage": 0.9898666666666667,
+        "mean_ci_width_pp": 69.71060253594963,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.1,
+        "method": "strat_ppi",
+        "nominal_coverage": 0.999,
+        "empirical_coverage": 0.992,
+        "mean_ci_width_pp": 210.81202097049734,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.2,
+        "method": "human_srs_exact",
+        "nominal_coverage": 0.8,
+        "empirical_coverage": 0.9132,
+        "mean_ci_width_pp": 14.264444444444447,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.2,
+        "method": "human_srs_exact",
+        "nominal_coverage": 0.85,
+        "empirical_coverage": 0.934,
+        "mean_ci_width_pp": 15.68119658119658,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.2,
+        "method": "human_srs_exact",
+        "nominal_coverage": 0.875,
+        "empirical_coverage": 0.9387333333333333,
+        "mean_ci_width_pp": 16.431965811965814,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.2,
+        "method": "human_srs_exact",
+        "nominal_coverage": 0.9,
+        "empirical_coverage": 0.9472666666666667,
+        "mean_ci_width_pp": 17.740000000000002,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.2,
+        "method": "human_srs_exact",
+        "nominal_coverage": 0.925,
+        "empirical_coverage": 0.9634666666666667,
+        "mean_ci_width_pp": 18.898504273504276,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.2,
+        "method": "human_srs_exact",
+        "nominal_coverage": 0.94,
+        "empirical_coverage": 0.9767333333333333,
+        "mean_ci_width_pp": 19.568675213675217,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.2,
+        "method": "human_srs_exact",
+        "nominal_coverage": 0.95,
+        "empirical_coverage": 0.9826,
+        "mean_ci_width_pp": 20.315726495726494,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.2,
+        "method": "human_srs_exact",
+        "nominal_coverage": 0.96,
+        "empirical_coverage": 0.9850666666666666,
+        "mean_ci_width_pp": 21.339871794871797,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.2,
+        "method": "human_srs_exact",
+        "nominal_coverage": 0.97,
+        "empirical_coverage": 0.9904666666666667,
+        "mean_ci_width_pp": 22.331452991452995,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.2,
+        "method": "human_srs_exact",
+        "nominal_coverage": 0.98,
+        "empirical_coverage": 0.9944666666666667,
+        "mean_ci_width_pp": 23.697094017094017,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.2,
+        "method": "human_srs_exact",
+        "nominal_coverage": 0.99,
+        "empirical_coverage": 0.9978,
+        "mean_ci_width_pp": 26.02376068376068,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.2,
+        "method": "human_srs_exact",
+        "nominal_coverage": 0.995,
+        "empirical_coverage": 0.9985333333333334,
+        "mean_ci_width_pp": 28.036623931623932,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.2,
+        "method": "human_srs_exact",
+        "nominal_coverage": 0.999,
+        "empirical_coverage": 0.9999333333333333,
+        "mean_ci_width_pp": 32.240470085470086,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.2,
+        "method": "strat_ppi",
+        "nominal_coverage": 0.8,
+        "empirical_coverage": 0.7993333333333333,
+        "mean_ci_width_pp": 6.968630120148848,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.2,
+        "method": "strat_ppi",
+        "nominal_coverage": 0.85,
+        "empirical_coverage": 0.8472,
+        "mean_ci_width_pp": 8.075506273187663,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.2,
+        "method": "strat_ppi",
+        "nominal_coverage": 0.875,
+        "empirical_coverage": 0.8882666666666666,
+        "mean_ci_width_pp": 8.803141403560897,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.2,
+        "method": "strat_ppi",
+        "nominal_coverage": 0.9,
+        "empirical_coverage": 0.9003333333333333,
+        "mean_ci_width_pp": 9.73663681556316,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.2,
+        "method": "strat_ppi",
+        "nominal_coverage": 0.925,
+        "empirical_coverage": 0.9158666666666667,
+        "mean_ci_width_pp": 11.038204175214444,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.2,
+        "method": "strat_ppi",
+        "nominal_coverage": 0.94,
+        "empirical_coverage": 0.9329333333333333,
+        "mean_ci_width_pp": 12.15096929390956,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.2,
+        "method": "strat_ppi",
+        "nominal_coverage": 0.95,
+        "empirical_coverage": 0.9445333333333333,
+        "mean_ci_width_pp": 13.146801636156926,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.2,
+        "method": "strat_ppi",
+        "nominal_coverage": 0.96,
+        "empirical_coverage": 0.9640666666666666,
+        "mean_ci_width_pp": 14.497976848725886,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.2,
+        "method": "strat_ppi",
+        "nominal_coverage": 0.97,
+        "empirical_coverage": 0.9748666666666667,
+        "mean_ci_width_pp": 16.512410787545857,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.2,
+        "method": "strat_ppi",
+        "nominal_coverage": 0.98,
+        "empirical_coverage": 0.9796666666666667,
+        "mean_ci_width_pp": 20.05877306776954,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.2,
+        "method": "strat_ppi",
+        "nominal_coverage": 0.99,
+        "empirical_coverage": 0.991,
+        "mean_ci_width_pp": 29.15326739224416,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.2,
+        "method": "strat_ppi",
+        "nominal_coverage": 0.995,
+        "empirical_coverage": 0.9949333333333333,
+        "mean_ci_width_pp": 45.074519228507384,
+        "n_replications": 15000
+      },
+      {
+        "budget_frac": 0.2,
+        "method": "strat_ppi",
+        "nominal_coverage": 0.999,
+        "empirical_coverage": 0.9990666666666667,
+        "mean_ci_width_pp": 154.78689394441244,
+        "n_replications": 15000
+      }
+    ],
+    "matched_95": [
+      {
+        "budget_frac": 0.1,
+        "target_empirical_coverage": 0.95,
+        "human_srs_exact": {
+          "width_pp": 23.154982712361353,
+          "bracket": [
+            0.9395333333333333,
+            0.9601333333333333
+          ],
+          "mix_weight_on_upper": 0.5080906148867306,
+          "status": "randomized_adjacent_interval_mix"
+        },
+        "strat_ppi": {
+          "width_pp": 23.442372374867155,
+          "bracket": [
+            0.9431333333333334,
+            0.9558666666666666
+          ],
+          "mix_weight_on_upper": 0.5392670157068021,
+          "status": "randomized_adjacent_interval_mix"
+        },
+        "strat_to_srs_width_ratio": 1.0124115688651487,
+        "strat_width_reduction_pct": -1.2411568865148714
+      },
+      {
+        "budget_frac": 0.2,
+        "target_empirical_coverage": 0.95,
+        "human_srs_exact": {
+          "width_pp": 17.935467799233226,
+          "bracket": [
+            0.9472666666666667,
+            0.9634666666666667
+          ],
+          "mix_weight_on_upper": 0.16872427983538615,
+          "status": "randomized_adjacent_interval_mix"
+        },
+        "strat_ppi": {
+          "width_pp": 13.52494623489636,
+          "bracket": [
+            0.9445333333333333,
+            0.9640666666666666
+          ],
+          "mix_weight_on_upper": 0.2798634812286671,
+          "status": "randomized_adjacent_interval_mix"
+        },
+        "strat_to_srs_width_ratio": 0.7540894046529735,
+        "strat_width_reduction_pct": 24.59105953470265
+      }
+    ],
+    "interpretation": "Matched widths interpolate by randomized mixing between adjacent interval procedures; they are descriptive on this fixed population and are not a prospective coverage guarantee."
+  },
+  "judgmentbench": {
+    "scope": {
+      "aligned_annotations_per_source": 1539,
+      "complete_expert_task_blocks": 513,
+      "tasks": 30,
+      "human_annotators": 49,
+      "arms": "constructed excellent versus good quality levels",
+      "audit_unit_in_this_check": "completed expert-task block"
+    },
+    "paired_gap": {
+      "human": {
+        "task_uniform_pass_gap_pp": -0.7155577910221875,
+        "task_cluster_bootstrap95_pass_gap_pp": [
+          -3.498016345539565,
+          2.1116325005547125
+        ],
+        "task_uniform_normalized_score_gap_pp": 0.9465373583056593,
+        "task_cluster_bootstrap95_score_gap_pp": [
+          -1.0984712243721662,
+          3.0614399261116008
+        ],
+        "task_uniform_mean_criteria_gap_pp": 1.0265471845418868,
+        "task_cluster_bootstrap95_mean_criteria_gap_pp": [
+          -0.5135426955427868,
+          2.6443781356644562
+        ],
+        "block_weighted_pass_gap_pp": -0.7797270955165692,
+        "block_cluster_bootstrap95_pass_gap_pp": [
+          -3.386454183266932,
+          1.8181818181818181
+        ],
+        "block_weighted_mean_criteria_gap_pp": 1.0778963070844734,
+        "block_cluster_bootstrap95_mean_criteria_gap_pp": [
+          -0.4725624159530968,
+          2.7263106207577614
+        ],
+        "block_pass_gap_counts": {
+          "-1.0": 24,
+          "0.0": 469,
+          "1.0": 20
+        }
+      },
+      "gpt_5_4": {
+        "task_uniform_pass_gap_pp": -0.39215686274509803,
+        "task_cluster_bootstrap95_pass_gap_pp": [
+          -1.176470588235294,
+          0.0
+        ],
+        "task_uniform_normalized_score_gap_pp": -9.176301555950316,
+        "task_cluster_bootstrap95_score_gap_pp": [
+          -17.018054020437514,
+          -2.8377911102818834
+        ],
+        "task_uniform_mean_criteria_gap_pp": 0.7632415306723261,
+        "task_cluster_bootstrap95_mean_criteria_gap_pp": [
+          -0.5848380981923376,
+          2.1165483545273753
+        ],
+        "block_weighted_pass_gap_pp": -0.3898635477582846,
+        "block_cluster_bootstrap95_pass_gap_pp": [
+          -1.2096774193548387,
+          0.0
+        ],
+        "block_weighted_mean_criteria_gap_pp": 0.781742945227637,
+        "block_cluster_bootstrap95_mean_criteria_gap_pp": [
+          -0.591218236747788,
+          2.185103499759875
+        ],
+        "block_pass_gap_counts": {
+          "-1.0": 8,
+          "0.0": 499,
+          "1.0": 6
+        }
+      },
+      "gpt_5_4_mini": {
+        "task_uniform_pass_gap_pp": -1.9018426870089273,
+        "task_cluster_bootstrap95_pass_gap_pp": [
+          -4.477378830320007,
+          -0.025534851621808137
+        ],
+        "task_uniform_normalized_score_gap_pp": -6.805560067414536,
+        "task_cluster_bootstrap95_score_gap_pp": [
+          -12.342139863956495,
+          -2.445168785695545
+        ],
+        "task_uniform_mean_criteria_gap_pp": 0.26913387336238365,
+        "task_cluster_bootstrap95_mean_criteria_gap_pp": [
+          -0.9212616147544898,
+          1.473346659835429
+        ],
+        "block_weighted_pass_gap_pp": -1.949317738791423,
+        "block_cluster_bootstrap95_pass_gap_pp": [
+          -4.6938775510204085,
+          0.0
+        ],
+        "block_weighted_mean_criteria_gap_pp": 0.23699847083060002,
+        "block_cluster_bootstrap95_mean_criteria_gap_pp": [
+          -0.9518578421924172,
+          1.45696905399971
+        ],
+        "block_pass_gap_counts": {
+          "-1.0": 17,
+          "0.0": 489,
+          "1.0": 7
+        }
+      }
+    },
+    "paired_design": {
+      "human_task_arm_covariance": 0.042665904679488394,
+      "paired_standard_error_pp": 1.456619645090997,
+      "unpaired_independence_standard_error_pp": 5.528623449237367,
+      "paired_to_unpaired_se_ratio": 0.26346877454494155,
+      "block_weighted": {
+        "human_arm_covariance_naive": 0.08758223684210524,
+        "paired_task_cluster_standard_error_pp": 1.3647243477134112,
+        "unpaired_same_grain_task_cluster_standard_error_pp": 5.782905751729864,
+        "paired_to_unpaired_se_ratio": 0.23599283929280288
+      },
+      "blocks_per_task": {
+        "minimum": 10,
+        "median": 17.0,
+        "maximum": 24,
+        "coefficient_of_variation": 0.18128980215518742
+      }
+    },
+    "aggregation_contrast": {
+      "mean_criteria_definition": "Unweighted item attainment: binary item earns full credit; occurrence-count penalty item has zero occurrences. This is JudgmentBench-specific and is not the weighted rubric total.",
+      "strict_conjunction_definition": "Every rubric item is attained within an annotation",
+      "task_uniform_primary": true
+    },
+    "proxy_diagnostics": {
+      "gpt_5_4": {
+        "task_gap_bias_pp": 0.32340092827708933,
+        "task_gap_rmse_pp": 8.711104196690862,
+        "task_gap_correlation": -0.2954470106330823
+      },
+      "gpt_5_4_mini": {
+        "task_gap_bias_pp": -1.18628489598674,
+        "task_gap_rmse_pp": 11.53496168143833,
+        "task_gap_correlation": -0.30285143480242116
+      }
+    },
+    "suitability": {
+      "same_task_arms": true,
+      "same_rubric_scale": true,
+      "expert_labels": true,
+      "named_solver_model_arms": false,
+      "three_experts_per_identical_output_pair": false,
+      "qualifies_as_apex_paired_model_gap_validation": false,
+      "safe_use": "external stress test for paired-gap algebra, aggregation resolution, and task-cluster uncertainty",
+      "unsafe_use": "evidence that an audit allocator saves expert cost on an APEX model ranking"
+    },
+    "source_urls": [
+      "https://huggingface.co/datasets/judgmentbench/JudgmentBench",
+      "https://arxiv.org/abs/2605.25240"
+    ],
+    "raw_files": {
+      "human": {
+        "path": "data/raw/judgmentbench/human_annotations_rubric.csv",
+        "sha256": "b87224e83df69e75ea3e00952a4ed2d740dfec68cd61f02d26bcb60a30225e3c"
+      },
+      "gpt_5_4": {
+        "path": "data/raw/judgmentbench/gpt_5_4_annotations_rubric.csv",
+        "sha256": "cfa0408c141ce0dae579967e238da2f1deb1dc8c7879e82e35dbbca86c7487cf"
+      },
+      "gpt_5_4_mini": {
+        "path": "data/raw/judgmentbench/gpt_5_4_mini_annotations_rubric.csv",
+        "sha256": "7125c39104e6a24397d00be3bc0bff9dd1b2138ef9a8a457d6fb616e8a910954"
+      },
+      "human_items": {
+        "path": "data/raw/judgmentbench/human_rubric_item_scores.csv",
+        "sha256": "d6e68feecf13f10517d33adf08e176f3df5f083e8c0a507dfac007fa20cd1871"
+      },
+      "gpt_5_4_items": {
+        "path": "data/raw/judgmentbench/gpt_5_4_rubric_item_scores.csv",
+        "sha256": "bfc193a59cf50292be9988dc75535c9fbbe2719b4598cb7326a73e234d82a36a"
+      },
+      "gpt_5_4_mini_items": {
+        "path": "data/raw/judgmentbench/gpt_5_4_mini_rubric_item_scores.csv",
+        "sha256": "e0ec56a1eb6530062fc523023c3144c8db25ca06f9d9493beda7d4f6ce5550d6"
+      },
+      "rubric_items": {
+        "path": "data/raw/judgmentbench/rubric_items.csv",
+        "sha256": "9afb9e3e82e536e30a9021aacd1ae0167ad2c6c5fd71693df11cf4da0a03ba18"
+      }
+    }
+  },
+  "lp_assumption_ladder": {
+    "rows": [
+      {
+        "scenario": "A published margins + k pins only",
+        "assumption_class": "assumption-light LP relaxation",
+        "correction_width_mean_pp": 94.69375,
+        "correction_width_max_pp": 100.0,
+        "sign_identified": 0,
+        "n_models": 8,
+        "gap_width_mean_pp": 192.5285714285714,
+        "gap_width_max_pp": 200.00000000000003,
+        "ordering_identified": 0,
+        "n_pairs": 7,
+        "solver_scenarios": 1,
+        "max_equality_residual": 8.881784197001252e-16,
+        "max_inequality_violation": 2.220446049250313e-16
+      },
+      {
+        "scenario": "B point FNR/FPR, rho=0, Frechet",
+        "assumption_class": "beta-binomial transitions; point rates",
+        "correction_width_mean_pp": 3.1654920867494325,
+        "correction_width_max_pp": 4.061403342907859,
+        "sign_identified": 2,
+        "n_models": 8,
+        "gap_width_mean_pp": 6.465214582843624,
+        "gap_width_max_pp": 8.104845789315885,
+        "ordering_identified": 3,
+        "n_pairs": 7,
+        "solver_scenarios": 1,
+        "max_equality_residual": 2.8510180327678825e-15,
+        "max_inequality_violation": 1.3699185950231708e-09
+      },
+      {
+        "scenario": "C Wilson rates + rho grid + Frechet",
+        "assumption_class": "declared primary sensitivity envelope",
+        "correction_width_mean_pp": 9.63147507972495,
+        "correction_width_max_pp": 12.126886370163007,
+        "sign_identified": 0,
+        "n_models": 8,
+        "gap_width_mean_pp": 16.08489107663448,
+        "gap_width_max_pp": 19.48523188892975,
+        "ordering_identified": 1,
+        "n_pairs": 7,
+        "solver_scenarios": 54,
+        "max_equality_residual": 6.307503438020364e-11,
+        "max_inequality_violation": 5.795620005504796e-09
+      },
+      {
+        "scenario": "D C without printed-margin rounding",
+        "assumption_class": "rounding sensitivity",
+        "correction_width_mean_pp": 9.513647247655825,
+        "correction_width_max_pp": 12.014911134589983,
+        "sign_identified": 0,
+        "n_models": 8,
+        "gap_width_mean_pp": 15.841123312586989,
+        "gap_width_max_pp": 19.24955909361529,
+        "ordering_identified": 1,
+        "n_pairs": 7,
+        "solver_scenarios": 54,
+        "max_equality_residual": 1.2879183153985396e-09,
+        "max_inequality_violation": 3.6661438423466354e-08
+      },
+      {
+        "scenario": "E Wilson rates + rho grid + independent arms",
+        "assumption_class": "stronger cross-arm dependence assumption",
+        "correction_width_mean_pp": 9.61533707949772,
+        "correction_width_max_pp": 12.109672008817949,
+        "sign_identified": 0,
+        "n_models": 8,
+        "gap_width_mean_pp": 15.712682541613532,
+        "gap_width_max_pp": 19.077732938012584,
+        "ordering_identified": 1,
+        "n_pairs": 7,
+        "solver_scenarios": 54,
+        "max_equality_residual": 8.78047765515636e-09,
+        "max_inequality_violation": 7.04080310196341e-08
+      }
+    ],
+    "incremental_disclosure": [
+      {
+        "tier": "D0  current release",
+        "rho": 0.05,
+        "correction_width_mean_pp": 9.63147507972495,
+        "correction_width_max_pp": 12.126886370163007,
+        "sign_identified": 0,
+        "n_models": 8,
+        "gap_width_mean_pp": 16.08489107663448,
+        "gap_width_max_pp": 19.48523188892975,
+        "ordering_identified": 1,
+        "n_pairs": 7,
+        "interpretation": "Counterfactual constraint addition at disclosed rho=0.05; not an observed return to data collection."
+      },
+      {
+        "tier": "D1  + within-task error correlation",
+        "rho": 0.05,
+        "correction_width_mean_pp": 7.89209312419882,
+        "correction_width_max_pp": 10.203641667750283,
+        "sign_identified": 0,
+        "n_models": 8,
+        "gap_width_mean_pp": 13.374483989522316,
+        "gap_width_max_pp": 16.466478072158313,
+        "ordering_identified": 1,
+        "n_pairs": 7,
+        "interpretation": "Counterfactual constraint addition at disclosed rho=0.05; not an observed return to data collection."
+      },
+      {
+        "tier": "D2  + expanded validation panel",
+        "rho": 0.05,
+        "correction_width_mean_pp": 2.6082015623487647,
+        "correction_width_max_pp": 3.390645065369185,
+        "sign_identified": 2,
+        "n_models": 8,
+        "gap_width_mean_pp": 5.307548747291882,
+        "gap_width_max_pp": 6.757742825429487,
+        "ordering_identified": 3,
+        "n_pairs": 7,
+        "interpretation": "Counterfactual constraint addition at disclosed rho=0.05; not an observed return to data collection."
+      },
+      {
+        "tier": "D3  + cross-arm error co-occurrence",
+        "rho": 0.05,
+        "correction_width_mean_pp": 2.5479761184160177,
+        "correction_width_max_pp": 3.318119466240148,
+        "sign_identified": 2,
+        "n_models": 8,
+        "gap_width_mean_pp": 5.1801062348316345,
+        "gap_width_max_pp": 6.608955410005425,
+        "ordering_identified": 3,
+        "n_pairs": 7,
+        "interpretation": "Counterfactual constraint addition at disclosed rho=0.05; not an observed return to data collection."
+      }
+    ],
+    "sharpness": {
+      "structural_theorem": "The Frechet-Hoeffding conjunction bounds are sharp given criterion marginals and an unrestricted within-task copula.",
+      "fixed_lp_scenario": "Each numerical endpoint is an attained optimum and therefore sharp for that declared finite LP relaxation.",
+      "sensitivity_envelope": "The union over Wilson/rho/coupling scenarios is a conditional sensitivity set, not a nonparametric sharp identified set for the APEX data-generating process."
+    }
+  },
+  "paired_finite_population": {
+    "estimand": "Delta=(N_plus-N_minus)/N for D_t in {-1,0,+1}",
+    "method": "Bonferroni intersection of two exact hypergeometric inversions",
+    "coverage_guarantee": "at least 1-alpha under simple random sampling without replacement",
+    "optimality_boundary": "valid but conservative; not the shortest multivariate interval",
+    "illustrative_intervals": [
+      {
+        "population_size": 480,
+        "sample_size": 24,
+        "observed_positive": 1,
+        "observed_negative": 1,
+        "interval_pp": [
+          -22.916666666666664,
+          22.916666666666664
+        ],
+        "width_pp": 45.83333333333333,
+        "illustrative_only": true
+      },
+      {
+        "population_size": 480,
+        "sample_size": 48,
+        "observed_positive": 3,
+        "observed_negative": 2,
+        "interval_pp": [
+          -13.958333333333334,
+          17.5
+        ],
+        "width_pp": 31.458333333333332,
+        "illustrative_only": true
+      },
+      {
+        "population_size": 480,
+        "sample_size": 96,
+        "observed_positive": 6,
+        "observed_negative": 4,
+        "interval_pp": [
+          -7.916666666666666,
+          12.083333333333334
+        ],
+        "width_pp": 20.0,
+        "illustrative_only": true
+      },
+      {
+        "population_size": 480,
+        "sample_size": 192,
+        "observed_positive": 12,
+        "observed_negative": 8,
+        "interval_pp": [
+          -3.75,
+          7.916666666666666
+        ],
+        "width_pp": 11.666666666666666,
+        "illustrative_only": true
+      }
+    ]
+  },
+  "publication_scope": {
+    "public_only_paper": "Supported as a bounded measurement-and-identification audit using RuVerBench, released APEX margins, JudgmentBench, exact paired design calculations, and a recommended release schema. It must not claim prospective expert-cost savings.",
+    "mercor_only_extension": "Requires close-model paired APEX outputs, task-linked individual expert labels, an independent repeat-panel subset, observed expert time/cost, and a frozen prospective task or model-snapshot holdout."
+  }
+}

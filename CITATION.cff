@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this research artifact, please cite the repository."
+title: "Decision Resolution and Principled Abstention in APEX"
+type: software
+authors:
+  - family-names: Chen
+    given-names: Xu
+year: 2026
+license: MIT
+repository-code: "https://github.com/jy01294776/apex-decision-resolution"
+abstract: >-
+  Reproducibility artifact for task-aligned decision resolution, identification
+  bounds, paired finite-population inference, and expert-audit design in
+  rubric-based agent benchmarks.
+

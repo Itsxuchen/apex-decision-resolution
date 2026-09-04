@@ -1,0 +1,138 @@
+[
+  {
+    "run": "DR Gemini 3.1 Pro",
+    "tasks": 284,
+    "criteria": 1615,
+    "fnr": 0.039619651347068144,
+    "fpr": 0.09654471544715447,
+    "rho": 0.0604641938307769,
+    "mean_criteria": {
+      "gold": 0.40074381932839176,
+      "judged": 0.44552663133365616,
+      "bias_pp": 4.478281200526441,
+      "relative_pct": 11.174922692586028,
+      "corrected": 0.4039911095023901,
+      "residual_pp": 0.32472901739983295,
+      "bias_over_width": 0.6160155808789298,
+      "residual_over_width": 0.04466850680530889
+    },
+    "pass_at_1": {
+      "gold": 0.09859154929577464,
+      "judged": 0.11971830985915492,
+      "bias_pp": 2.112676056338028,
+      "relative_pct": 21.428571428571427,
+      "corrected": 0.11971830985915492,
+      "residual_pp": 2.112676056338028,
+      "boundary": true,
+      "forward_residual_pp": 1.2411640662120373,
+      "bias_over_width": 0.28571428571428564,
+      "residual_over_width": 0.28571428571428564
+    },
+    "mean_criteria_task_width": 0.07269753135361995,
+    "mean_criteria_taskjudge_width": 0.07335032829757265,
+    "pass1_task_width": 0.073943661971831,
+    "pass1_taskjudge_width": 0.07394366197183098
+  },
+  {
+    "run": "DR Qwen-plus",
+    "tasks": 284,
+    "criteria": 1615,
+    "fnr": 0.06656101426307448,
+    "fpr": 0.24695121951219512,
+    "rho": 0.06604962405726086,
+    "mean_criteria": {
+      "gold": 0.40074381932839176,
+      "judged": 0.5448296869151914,
+      "bias_pp": 14.408586758679965,
+      "relative_pct": 35.95460756656803,
+      "corrected": 0.43391664361500365,
+      "residual_pp": 3.317282428661189,
+      "bias_over_width": 2.010170605622243,
+      "residual_over_width": 0.46280067159430427
+    },
+    "pass_at_1": {
+      "gold": 0.09859154929577464,
+      "judged": 0.18661971830985916,
+      "bias_pp": 8.802816901408452,
+      "relative_pct": 89.2857142857143,
+      "corrected": 0.18661971830985916,
+      "residual_pp": 8.802816901408452,
+      "boundary": true,
+      "forward_residual_pp": 3.666550807383864,
+      "bias_over_width": 1.0000000000000002,
+      "residual_over_width": 1.0000000000000002
+    },
+    "mean_criteria_task_width": 0.07167842728562746,
+    "mean_criteria_taskjudge_width": 0.06768200025159504,
+    "pass1_task_width": 0.0880281690140845,
+    "pass1_taskjudge_width": 0.08450704225352113
+  },
+  {
+    "run": "AC Qwen-plus",
+    "tasks": 210,
+    "criteria": 843,
+    "fnr": 0.03868194842406877,
+    "fpr": 0.5172413793103449,
+    "rho": 0.045088658236467044,
+    "mean_criteria": {
+      "gold": 0.842766439909297,
+      "judged": 0.8922562358276644,
+      "bias_pp": 4.9489795918367445,
+      "relative_pct": 5.872302642199872,
+      "corrected": 0.8444822255672026,
+      "residual_pp": 0.1715785657905644,
+      "bias_over_width": 1.0369125424252243,
+      "residual_over_width": 0.03594922217360331
+    },
+    "pass_at_1": {
+      "gold": 0.5571428571428572,
+      "judged": 0.6571428571428571,
+      "bias_pp": 9.999999999999998,
+      "relative_pct": 17.948717948717945,
+      "corrected": 0.6571428571428571,
+      "residual_pp": 9.999999999999998,
+      "boundary": true,
+      "forward_residual_pp": 5.2431999945635965,
+      "bias_over_width": 0.75,
+      "residual_over_width": 0.75
+    },
+    "mean_criteria_task_width": 0.04772803287981864,
+    "mean_criteria_taskjudge_width": 0.04793041383219954,
+    "pass1_task_width": 0.1333333333333333,
+    "pass1_taskjudge_width": 0.12380952380952381
+  },
+  {
+    "run": "AC DeepSeek v4-pro",
+    "tasks": 210,
+    "criteria": 843,
+    "fnr": 0.04871060171919771,
+    "fpr": 0.21379310344827587,
+    "rho": 0.0020314445403016145,
+    "mean_criteria": {
+      "gold": 0.842766439909297,
+      "judged": 0.8347278911564626,
+      "bias_pp": -0.8038548752834385,
+      "relative_pct": -0.9538287682290167,
+      "corrected": 0.8419497047767421,
+      "residual_pp": -0.08167351325548688,
+      "bias_over_width": 0.12916624916879835,
+      "residual_over_width": 0.013123589453792444
+    },
+    "pass_at_1": {
+      "gold": 0.5571428571428572,
+      "judged": 0.5476190476190477,
+      "bias_pp": -0.952380952380949,
+      "relative_pct": -1.7094017094017033,
+      "corrected": 0.5904761904761905,
+      "residual_pp": 3.3333333333333326,
+      "boundary": false,
+      "forward_residual_pp": 0.0007565391657471388,
+      "bias_over_width": 0.07142857142857116,
+      "residual_over_width": 0.2499999999999999
+    },
+    "mean_criteria_task_width": 0.062234126984127,
+    "mean_criteria_taskjudge_width": 0.05462672644815503,
+    "pass1_task_width": 0.13333333333333336,
+    "pass1_taskjudge_width": 0.12857142857142856
+  }
+]

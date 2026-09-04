@@ -1,0 +1,187 @@
+{
+  "scope": {
+    "aligned_annotations_per_source": 1539,
+    "complete_expert_task_blocks": 513,
+    "tasks": 30,
+    "human_annotators": 49,
+    "arms": "constructed excellent versus good quality levels",
+    "audit_unit_in_this_check": "completed expert-task block"
+  },
+  "paired_gap": {
+    "human": {
+      "task_uniform_pass_gap_pp": -0.7155577910221875,
+      "task_cluster_bootstrap95_pass_gap_pp": [
+        -3.498016345539565,
+        2.1116325005547125
+      ],
+      "task_uniform_normalized_score_gap_pp": 0.9465373583056593,
+      "task_cluster_bootstrap95_score_gap_pp": [
+        -1.0984712243721662,
+        3.0614399261116008
+      ],
+      "task_uniform_mean_criteria_gap_pp": 1.0265471845418868,
+      "task_cluster_bootstrap95_mean_criteria_gap_pp": [
+        -0.5135426955427868,
+        2.6443781356644562
+      ],
+      "block_weighted_pass_gap_pp": -0.7797270955165692,
+      "block_cluster_bootstrap95_pass_gap_pp": [
+        -3.386454183266932,
+        1.8181818181818181
+      ],
+      "block_weighted_mean_criteria_gap_pp": 1.0778963070844734,
+      "block_cluster_bootstrap95_mean_criteria_gap_pp": [
+        -0.4725624159530968,
+        2.7263106207577614
+      ],
+      "block_pass_gap_counts": {
+        "-1.0": 24,
+        "0.0": 469,
+        "1.0": 20
+      }
+    },
+    "gpt_5_4": {
+      "task_uniform_pass_gap_pp": -0.39215686274509803,
+      "task_cluster_bootstrap95_pass_gap_pp": [
+        -1.176470588235294,
+        0.0
+      ],
+      "task_uniform_normalized_score_gap_pp": -9.176301555950316,
+      "task_cluster_bootstrap95_score_gap_pp": [
+        -17.018054020437514,
+        -2.8377911102818834
+      ],
+      "task_uniform_mean_criteria_gap_pp": 0.7632415306723261,
+      "task_cluster_bootstrap95_mean_criteria_gap_pp": [
+        -0.5848380981923376,
+        2.1165483545273753
+      ],
+      "block_weighted_pass_gap_pp": -0.3898635477582846,
+      "block_cluster_bootstrap95_pass_gap_pp": [
+        -1.2096774193548387,
+        0.0
+      ],
+      "block_weighted_mean_criteria_gap_pp": 0.781742945227637,
+      "block_cluster_bootstrap95_mean_criteria_gap_pp": [
+        -0.591218236747788,
+        2.185103499759875
+      ],
+      "block_pass_gap_counts": {
+        "-1.0": 8,
+        "0.0": 499,
+        "1.0": 6
+      }
+    },
+    "gpt_5_4_mini": {
+      "task_uniform_pass_gap_pp": -1.9018426870089273,
+      "task_cluster_bootstrap95_pass_gap_pp": [
+        -4.477378830320007,
+        -0.025534851621808137
+      ],
+      "task_uniform_normalized_score_gap_pp": -6.805560067414536,
+      "task_cluster_bootstrap95_score_gap_pp": [
+        -12.342139863956495,
+        -2.445168785695545
+      ],
+      "task_uniform_mean_criteria_gap_pp": 0.26913387336238365,
+      "task_cluster_bootstrap95_mean_criteria_gap_pp": [
+        -0.9212616147544898,
+        1.473346659835429
+      ],
+      "block_weighted_pass_gap_pp": -1.949317738791423,
+      "block_cluster_bootstrap95_pass_gap_pp": [
+        -4.6938775510204085,
+        0.0
+      ],
+      "block_weighted_mean_criteria_gap_pp": 0.23699847083060002,
+      "block_cluster_bootstrap95_mean_criteria_gap_pp": [
+        -0.9518578421924172,
+        1.45696905399971
+      ],
+      "block_pass_gap_counts": {
+        "-1.0": 17,
+        "0.0": 489,
+        "1.0": 7
+      }
+    }
+  },
+  "paired_design": {
+    "human_task_arm_covariance": 0.042665904679488394,
+    "paired_standard_error_pp": 1.456619645090997,
+    "unpaired_independence_standard_error_pp": 5.528623449237367,
+    "paired_to_unpaired_se_ratio": 0.26346877454494155,
+    "block_weighted": {
+      "human_arm_covariance_naive": 0.08758223684210524,
+      "paired_task_cluster_standard_error_pp": 1.3647243477134112,
+      "unpaired_same_grain_task_cluster_standard_error_pp": 5.782905751729864,
+      "paired_to_unpaired_se_ratio": 0.23599283929280288
+    },
+    "blocks_per_task": {
+      "minimum": 10,
+      "median": 17.0,
+      "maximum": 24,
+      "coefficient_of_variation": 0.18128980215518742
+    }
+  },
+  "aggregation_contrast": {
+    "mean_criteria_definition": "Unweighted item attainment: binary item earns full credit; occurrence-count penalty item has zero occurrences. This is JudgmentBench-specific and is not the weighted rubric total.",
+    "strict_conjunction_definition": "Every rubric item is attained within an annotation",
+    "task_uniform_primary": true
+  },
+  "proxy_diagnostics": {
+    "gpt_5_4": {
+      "task_gap_bias_pp": 0.32340092827708933,
+      "task_gap_rmse_pp": 8.711104196690862,
+      "task_gap_correlation": -0.2954470106330823
+    },
+    "gpt_5_4_mini": {
+      "task_gap_bias_pp": -1.18628489598674,
+      "task_gap_rmse_pp": 11.53496168143833,
+      "task_gap_correlation": -0.30285143480242116
+    }
+  },
+  "suitability": {
+    "same_task_arms": true,
+    "same_rubric_scale": true,
+    "expert_labels": true,
+    "named_solver_model_arms": false,
+    "three_experts_per_identical_output_pair": false,
+    "qualifies_as_apex_paired_model_gap_validation": false,
+    "safe_use": "external stress test for paired-gap algebra, aggregation resolution, and task-cluster uncertainty",
+    "unsafe_use": "evidence that an audit allocator saves expert cost on an APEX model ranking"
+  },
+  "source_urls": [
+    "https://huggingface.co/datasets/judgmentbench/JudgmentBench",
+    "https://arxiv.org/abs/2605.25240"
+  ],
+  "raw_files": {
+    "human": {
+      "path": "data/raw/judgmentbench/human_annotations_rubric.csv",
+      "sha256": "b87224e83df69e75ea3e00952a4ed2d740dfec68cd61f02d26bcb60a30225e3c"
+    },
+    "gpt_5_4": {
+      "path": "data/raw/judgmentbench/gpt_5_4_annotations_rubric.csv",
+      "sha256": "cfa0408c141ce0dae579967e238da2f1deb1dc8c7879e82e35dbbca86c7487cf"
+    },
+    "gpt_5_4_mini": {
+      "path": "data/raw/judgmentbench/gpt_5_4_mini_annotations_rubric.csv",
+      "sha256": "7125c39104e6a24397d00be3bc0bff9dd1b2138ef9a8a457d6fb616e8a910954"
+    },
+    "human_items": {
+      "path": "data/raw/judgmentbench/human_rubric_item_scores.csv",
+      "sha256": "d6e68feecf13f10517d33adf08e176f3df5f083e8c0a507dfac007fa20cd1871"
+    },
+    "gpt_5_4_items": {
+      "path": "data/raw/judgmentbench/gpt_5_4_rubric_item_scores.csv",
+      "sha256": "bfc193a59cf50292be9988dc75535c9fbbe2719b4598cb7326a73e234d82a36a"
+    },
+    "gpt_5_4_mini_items": {
+      "path": "data/raw/judgmentbench/gpt_5_4_mini_rubric_item_scores.csv",
+      "sha256": "e0ec56a1eb6530062fc523023c3144c8db25ca06f9d9493beda7d4f6ce5550d6"
+    },
+    "rubric_items": {
+      "path": "data/raw/judgmentbench/rubric_items.csv",
+      "sha256": "9afb9e3e82e536e30a9021aacd1ae0167ad2c6c5fd71693df11cf4da0a03ba18"
+    }
+  }
+}

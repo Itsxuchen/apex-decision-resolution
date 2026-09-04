@@ -1,0 +1,309 @@
+{
+  "headline_rho": 0.05,
+  "ladder": [
+    {
+      "tier": "D0  current release",
+      "rho": 0.05,
+      "correction_width_mean_pp": 9.63147507972495,
+      "correction_width_max_pp": 12.126886370163007,
+      "sign_identified": 0,
+      "n_models": 8,
+      "gap_width_mean_pp": 16.08489107663448,
+      "gap_width_max_pp": 19.48523188892975,
+      "ordering_identified": 1,
+      "n_pairs": 7
+    },
+    {
+      "tier": "D1  + within-task error correlation",
+      "rho": 0.05,
+      "correction_width_mean_pp": 7.89209312419882,
+      "correction_width_max_pp": 10.203641667750283,
+      "sign_identified": 0,
+      "n_models": 8,
+      "gap_width_mean_pp": 13.374483989522316,
+      "gap_width_max_pp": 16.466478072158313,
+      "ordering_identified": 1,
+      "n_pairs": 7
+    },
+    {
+      "tier": "D2  + expanded validation panel",
+      "rho": 0.05,
+      "correction_width_mean_pp": 2.6082015623487647,
+      "correction_width_max_pp": 3.390645065369185,
+      "sign_identified": 2,
+      "n_models": 8,
+      "gap_width_mean_pp": 5.307548747291882,
+      "gap_width_max_pp": 6.757742825429487,
+      "ordering_identified": 3,
+      "n_pairs": 7
+    },
+    {
+      "tier": "D3  + cross-arm error co-occurrence",
+      "rho": 0.05,
+      "correction_width_mean_pp": 2.5479761184160177,
+      "correction_width_max_pp": 3.318119466240148,
+      "sign_identified": 2,
+      "n_models": 8,
+      "gap_width_mean_pp": 5.1801062348316345,
+      "gap_width_max_pp": 6.608955410005425,
+      "ordering_identified": 3,
+      "n_pairs": 7
+    }
+  ],
+  "marginal": [
+    {
+      "field": "current release",
+      "rho": 0.05,
+      "correction_width_mean_pp": 9.63147507972495,
+      "correction_width_max_pp": 12.126886370163007,
+      "sign_identified": 0,
+      "n_models": 8,
+      "gap_width_mean_pp": 16.08489107663448,
+      "gap_width_max_pp": 19.48523188892975,
+      "ordering_identified": 1,
+      "n_pairs": 7,
+      "vod_gap_pp": 0.0
+    },
+    {
+      "field": "+ rho only",
+      "rho": 0.05,
+      "correction_width_mean_pp": 7.89209312419882,
+      "correction_width_max_pp": 10.203641667750283,
+      "sign_identified": 0,
+      "n_models": 8,
+      "gap_width_mean_pp": 13.374483989522316,
+      "gap_width_max_pp": 16.466478072158313,
+      "ordering_identified": 1,
+      "n_pairs": 7,
+      "vod_gap_pp": 2.7104070871121646
+    },
+    {
+      "field": "+ tighter rates only",
+      "rho": 0.05,
+      "correction_width_mean_pp": 3.4198083429391586,
+      "correction_width_max_pp": 4.332447465159223,
+      "sign_identified": 0,
+      "n_models": 8,
+      "gap_width_mean_pp": 6.465214582843624,
+      "gap_width_max_pp": 8.104845789315885,
+      "ordering_identified": 3,
+      "n_pairs": 7,
+      "vod_gap_pp": 9.619676493790857
+    },
+    {
+      "field": "+ co-occurrence only",
+      "rho": 0.05,
+      "correction_width_mean_pp": 9.61533707949772,
+      "correction_width_max_pp": 12.109672008817949,
+      "sign_identified": 0,
+      "n_models": 8,
+      "gap_width_mean_pp": 15.712682541613532,
+      "gap_width_max_pp": 19.077732938012584,
+      "ordering_identified": 1,
+      "n_pairs": 7,
+      "vod_gap_pp": 0.37220853502094897
+    }
+  ],
+  "ladder_by_rho": {
+    "0.0": [
+      {
+        "tier": "D0  current release",
+        "rho": 0.0,
+        "correction_width_mean_pp": 9.63147507972495,
+        "correction_width_max_pp": 12.126886370163007,
+        "sign_identified": 0,
+        "n_models": 8,
+        "gap_width_mean_pp": 16.08489107663448,
+        "gap_width_max_pp": 19.48523188892975,
+        "ordering_identified": 1,
+        "n_pairs": 7
+      },
+      {
+        "tier": "D1  + within-task error correlation",
+        "rho": 0.0,
+        "correction_width_mean_pp": 9.20267224394855,
+        "correction_width_max_pp": 11.72653126668947,
+        "sign_identified": 0,
+        "n_models": 8,
+        "gap_width_mean_pp": 16.08489107663448,
+        "gap_width_max_pp": 19.48523188892975,
+        "ordering_identified": 1,
+        "n_pairs": 7
+      },
+      {
+        "tier": "D2  + expanded validation panel",
+        "rho": 0.0,
+        "correction_width_mean_pp": 3.1654920867494325,
+        "correction_width_max_pp": 4.061403342907859,
+        "sign_identified": 2,
+        "n_models": 8,
+        "gap_width_mean_pp": 6.465214582843624,
+        "gap_width_max_pp": 8.104845789315885,
+        "ordering_identified": 3,
+        "n_pairs": 7
+      },
+      {
+        "tier": "D3  + cross-arm error co-occurrence",
+        "rho": 0.0,
+        "correction_width_mean_pp": 3.12499528175311,
+        "correction_width_max_pp": 4.015907189952916,
+        "sign_identified": 2,
+        "n_models": 8,
+        "gap_width_mean_pp": 6.379976892001564,
+        "gap_width_max_pp": 8.011563286968633,
+        "ordering_identified": 3,
+        "n_pairs": 7
+      }
+    ],
+    "0.035": [
+      {
+        "tier": "D0  current release",
+        "rho": 0.035,
+        "correction_width_mean_pp": 9.63147507972495,
+        "correction_width_max_pp": 12.126886370163007,
+        "sign_identified": 0,
+        "n_models": 8,
+        "gap_width_mean_pp": 16.08489107663448,
+        "gap_width_max_pp": 19.48523188892975,
+        "ordering_identified": 1,
+        "n_pairs": 7
+      },
+      {
+        "tier": "D1  + within-task error correlation",
+        "rho": 0.035,
+        "correction_width_mean_pp": 8.246818349725014,
+        "correction_width_max_pp": 10.614322931794291,
+        "sign_identified": 0,
+        "n_models": 8,
+        "gap_width_mean_pp": 14.10179857105896,
+        "gap_width_max_pp": 17.282123561026374,
+        "ordering_identified": 1,
+        "n_pairs": 7
+      },
+      {
+        "tier": "D2  + expanded validation panel",
+        "rho": 0.035,
+        "correction_width_mean_pp": 2.749753880622646,
+        "correction_width_max_pp": 3.5670491910849194,
+        "sign_identified": 2,
+        "n_models": 8,
+        "gap_width_mean_pp": 5.601087870782715,
+        "gap_width_max_pp": 7.111775153676865,
+        "ordering_identified": 3,
+        "n_pairs": 7
+      },
+      {
+        "tier": "D3  + cross-arm error co-occurrence",
+        "rho": 0.035,
+        "correction_width_mean_pp": 2.695012497542037,
+        "correction_width_max_pp": 3.5024628762877725,
+        "sign_identified": 2,
+        "n_models": 8,
+        "gap_width_mean_pp": 5.485559637878638,
+        "gap_width_max_pp": 6.979247275273998,
+        "ordering_identified": 3,
+        "n_pairs": 7
+      }
+    ],
+    "0.05": [
+      {
+        "tier": "D0  current release",
+        "rho": 0.05,
+        "correction_width_mean_pp": 9.63147507972495,
+        "correction_width_max_pp": 12.126886370163007,
+        "sign_identified": 0,
+        "n_models": 8,
+        "gap_width_mean_pp": 16.08489107663448,
+        "gap_width_max_pp": 19.48523188892975,
+        "ordering_identified": 1,
+        "n_pairs": 7
+      },
+      {
+        "tier": "D1  + within-task error correlation",
+        "rho": 0.05,
+        "correction_width_mean_pp": 7.89209312419882,
+        "correction_width_max_pp": 10.203641667750283,
+        "sign_identified": 0,
+        "n_models": 8,
+        "gap_width_mean_pp": 13.374483989522316,
+        "gap_width_max_pp": 16.466478072158313,
+        "ordering_identified": 1,
+        "n_pairs": 7
+      },
+      {
+        "tier": "D2  + expanded validation panel",
+        "rho": 0.05,
+        "correction_width_mean_pp": 2.6082015623487647,
+        "correction_width_max_pp": 3.390645065369185,
+        "sign_identified": 2,
+        "n_models": 8,
+        "gap_width_mean_pp": 5.307548747291882,
+        "gap_width_max_pp": 6.757742825429487,
+        "ordering_identified": 3,
+        "n_pairs": 7
+      },
+      {
+        "tier": "D3  + cross-arm error co-occurrence",
+        "rho": 0.05,
+        "correction_width_mean_pp": 2.5479761184160177,
+        "correction_width_max_pp": 3.318119466240148,
+        "sign_identified": 2,
+        "n_models": 8,
+        "gap_width_mean_pp": 5.1801062348316345,
+        "gap_width_max_pp": 6.608955410005425,
+        "ordering_identified": 3,
+        "n_pairs": 7
+      }
+    ],
+    "0.07": [
+      {
+        "tier": "D0  current release",
+        "rho": 0.07,
+        "correction_width_mean_pp": 9.63147507972495,
+        "correction_width_max_pp": 12.126886370163007,
+        "sign_identified": 0,
+        "n_models": 8,
+        "gap_width_mean_pp": 16.08489107663448,
+        "gap_width_max_pp": 19.48523188892975,
+        "ordering_identified": 1,
+        "n_pairs": 7
+      },
+      {
+        "tier": "D1  + within-task error correlation",
+        "rho": 0.07,
+        "correction_width_mean_pp": 7.470133419281935,
+        "correction_width_max_pp": 9.705818070939952,
+        "sign_identified": 0,
+        "n_models": 8,
+        "gap_width_mean_pp": 12.515402382423632,
+        "gap_width_max_pp": 15.479732680591281,
+        "ordering_identified": 1,
+        "n_pairs": 7
+      },
+      {
+        "tier": "D2  + expanded validation panel",
+        "rho": 0.07,
+        "correction_width_mean_pp": 2.4438117692734465,
+        "correction_width_max_pp": 3.180677496286833,
+        "sign_identified": 2,
+        "n_models": 8,
+        "gap_width_mean_pp": 4.966976564757121,
+        "gap_width_max_pp": 6.336824368328649,
+        "ordering_identified": 3,
+        "n_pairs": 7
+      },
+      {
+        "tier": "D3  + cross-arm error co-occurrence",
+        "rho": 0.07,
+        "correction_width_mean_pp": 2.37589348401368,
+        "correction_width_max_pp": 3.097216836288588,
+        "sign_identified": 2,
+        "n_models": 8,
+        "gap_width_mean_pp": 4.823261602392466,
+        "gap_width_max_pp": 6.165481212968734,
+        "ordering_identified": 3,
+        "n_pairs": 7
+      }
+    ]
+  }
+}
