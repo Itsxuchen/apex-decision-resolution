@@ -1,8 +1,14 @@
-# Public-method 证据已经闭环；Mercor 阶段应验证 reference replication 与 resolution-per-expert-hour
+# 公开证据支持申请；Mercor 阶段验证任务级 reference replication 与审计可行性
 
-**研究证据与方法整合报告（2026-09-03）**
+**研究证据与方法整合报告（2026-09-05）**
 
-本报告是申请材料的当前 canonical evidence synthesis。它独立复算了 Claude 新增的
+本轮更新了方案规模、expert-reference 与 exact-inference 边界，并重新计算 pitch 的 RuVerBench 与
+resolution headlines；未增加付费实验。论文形态和外部复现仍是独立工作，不能把“已有 public P0”
+等同于已经完成投稿。完整审查与报告目录见 [readiness review](../../docs/evidence_readiness.md)。
+本 JSON 主要承载 aggregation/audit screen；后续 P0、JudgmentBench、resolution 结果各有独立 JSON，
+不是都由 `fellowship_evidence_synthesis.py` 一次生成。
+
+本报告是申请材料的当前 canonical evidence synthesis。它复核了
 aggregation、acquisition 与 disclosure 分析；能复用的结果保留，estimand、权重或
 反事实含义不一致的结果撤回。机器可读结果见
 [`fellowship_evidence_synthesis.json`](fellowship_evidence_synthesis.json)，重算代码见
@@ -41,26 +47,6 @@ RuVerBench 的范围和 released-label 定义来自其[论文](https://arxiv.org
 [官方数据卡](https://github.com/THU-KEG/RuVerBench/blob/main/DATASET_CARD.md)。APEX 的数量与评测
 流程来自 [APEX-Agents v3](https://arxiv.org/html/2601.14242v3) 和
 [APEX-Accounting v2](https://arxiv.org/html/2607.27189)。
-
-## 2. Claude 的新增工作：哪些保留，哪些撤回
-
-| 模块 | 判断 | 原因 | 本报告如何处理 |
-|---|---|---|---|
-| raw Mean Criteria / Pass@1 comparison | **保留** | 直接由完整 criterion predictions 和 released gold 计算，task grain 明确 | 独立复算并绘图 |
-| Mean Criteria 的 pooled-rate correction | **撤回为 headline** | metric 是 task-uniform mean，原 FNR/FPR 却按 criteria pooled；混合了 estimand grain | 改用每条 criterion 权重 `1/k_t`；同一总体内残差严格为 0，只是代数恒等式，不是 OOS 验证 |
-| Pass@1 “promotion” correction | **撤回** | 结果依赖排序后先提拔哪些 failed task，不是识别 LP，也不是唯一 inversion | 只报告 observed bias/disagreement；修正量留给联合 LP 或真实 audit |
-| “task + judge bootstrap” | **撤回** | 它用 gold 重新模拟一个 judge，并不传播现有 judge calibration uncertainty；区间甚至可能变窄 | 不再解释为 grader-uncertainty interval |
-| calibration → freeze → held-out 框架 | **保留框架** | 这是 prospective claim 的必要结构 | 扩展为 20 outer splits，而不是一次 split |
-| 原 verdict-doubt 公式 | **撤回** | 把 FPR/FNR 当成反向条件概率；judged-fail 还漏掉 judge-positive criteria | 改为 calibration split 上直接估计 `P(task verdict wrong | judged verdict, k, predicted failures)` 的平滑 cell score |
-| human SRS / task-PPI / StratPPI / targeted HT baseline stack | **保留并重做** | baseline 组合正确，但原预算、variance target 与 interval 口径不统一 | 固定有限总体 estimand；固定设计精确预算；Poisson HT 的 inclusion probabilities 总和严格等于预期预算 |
-| incremental-disclosure LP | **保留为条件敏感性，不当作真实收益** | 数值来自逐步施加反事实约束，不是观察到的披露或成本收益 | 报告 assumption ladder；产出称 recommended release fields，不称 mathematically minimal contract |
-| joint feasibility LP | **保留为 conditional partial identification** | 所有模型共享同一 `k` capacity，直接优化相邻 gap，solver residual 通过 | 继续明确：bounds 依赖 beta-binomial、rho support、Wilson range 与 Fréchet coupling |
-
-因此，历史文件
-[`aggregation_sensitivity.md`](aggregation_sensitivity.md)、
-[`audit_design.md`](audit_design.md) 和
-[`disclosure_value.md`](disclosure_value.md) 仍保留作研究迭代记录，但其中的 correction、
-“StratPPI 14/16 胜出”和 disclosure-value headline 不应进入 proposal。
 
 ## 3. 当前最可靠的实证结果
 
@@ -132,7 +118,7 @@ Benjamini–Hochberg 后不显著；proposal 应把这点写成 unresolved decis
 这个结果只能识别 error dependence，不能区分共同 item difficulty、shared prompt failure、
 training overlap 或 released-gold error。但它足以否定“再加一个 judge、只审分歧即可”的便宜方案。
 
-### 3.4 修正后的 audit screen：exact SRS 修复了基线，并留下一个有限的连续预算信号
+### 3.4 修正后的 audit screen：覆盖率匹配后没有满足连续预算门槛的效率收益
 
 ![Corrected audit screen](../figures/fellowship_audit_screen.png)
 
@@ -293,7 +279,15 @@ qualified-expert population 重新抽取三人 panel `P`，考察 `Delta^(3,P)` 
 `P{Decision^(3,P) != Decision^(3,obs)}`。一组三人多数票只能测量 panel 内分歧，不能非参数识别
 fresh-panel stability。Mercor 阶段应给所有 audited tasks 一个主三人 panel，并把一个 probability
 sample 交给独立的第二个三人 panel；保留 individual labels、panel/expert IDs、pre-adjudication responses
-和时间。这样才是 propagate expert-reference uncertainty，而不只是 report disagreement。
+和时间。重复 subset 直接识别的是任务级 panel mismatch 与 paired contribution 的平均变化。
+它不自动识别完整榜单的 fresh-panel gap/decision 分布；跨任务共享专家的协方差还需要额外重复设计，
+或明确的依赖模型。把 observed majority 当固定 reference 做 audit inference 和对 fresh panel 积分
+是不同层次的主张，不能用后者的名称包装前者。
+
+上式是一般 `R` 的 estimand 定义，不是当前 exact interval 对所有 `R` 有效的声明。core 固定 `R=1`、
+binary task conjunction，才有三值 paired difference；repeated-run means/Mean Criteria 必须换用
+support-appropriate interval。5% wrong-decision bound 对 audit 抽样无条件、对 observed labels 条件成立，
+不是 `P(wrong | resolved)<=5%`，也不是自动覆盖 expert resampling。
 
 ### 四层保证
 
@@ -390,14 +384,15 @@ validation”，不能说“our method already reduces Mercor labeling cost by X
 
 ### 三个月 core
 
-1. **Aim 1 — Define and diagnose.** 冻结一个 APEX version、一个 close model pair、一个 judge snapshot
-   和专家抽样总体。全部 pilot tasks 用主三人 panel，一个 probability sample 再用独立三人 panel；报告
-   observed-panel gap、repeat-panel instability、expert agreement、reference resolution 与 judge-only
-   decision。20 个 APEX-Agents-style tasks 的 base panel 约需 487 次 individual judgments；保持每题 3
-   ratings，但尽量让至少 6 位 distinct experts 以 balanced design 跨 task 分配。
-2. **Aim 2 — Compare designs fairly.** 在预先冻结的 calibration tasks 上学习 risk strata；在 held-out
-   paired tasks 上比较 human SRS、task-PPI、StratPPI、Ao-style active/IPW、EIF/noisy-judge correction
-   与 full audit。所有方法用相同 expert-task cost 和相同 estimand。
+1. **Aim 1 — Define and diagnose.** 20 calibration tasks × 2–3 models；固定单条输出、APEX-Agents version、
+   judge、margin 和 expert population。每 criterion 3 ratings，从至少6人的 pool balanced assignment。
+   按 k=4.06 规划约487–731次；根据 calibration discordance 与预算下预测 resolution 选一对并冻结，
+   不在 held-out labels 上选 pair 或调 policy。
+2. **Aim 2 — Compare designs fairly.** 为80个未见 paired tasks付费取得完整 primary reference，约1,949次。
+   human paired SRS、task-PPI、StratPPI、一个冻结active candidate 同预算比较，judge-only单列。20个
+   probability-sampled paired tasks（pilot 5、heldout 15）加独立second panel约487次。总计2,923–3,167次，
+   不含QC/rework。full audit是单独预算的reference，不是免费或同成本baseline。此验证总体是80 tasks，
+   不认证480-task榜单；后者primary reference单独就约11,693次。
 3. **Aim 3 — Validate the decision.** 在 calibration 之外的 held-out tasks 上，以 exact/empirical coverage status、absolute bias、paired interval
    width、correct resolution、wrong resolution、abstention、panel stability、expert hours 和
    time-to-resolution 为 gates。新 model snapshot 是 Months 4–6 extension，不是 12 周 core 依赖。多次看预算时使用
@@ -410,8 +405,8 @@ validation”，不能说“our method already reduces Mercor labeling cost by X
 - absolute bias <1 pp；
 - 至少两个相邻预算点相对 human SRS 缩窄 ≥20%；
 - paired close-gap decision 的 wrong resolved-decision rate 受控，正确分辨与安全弃权分开报告；
-- savings 以 expert-task 或 expert-hours 计，不以 criterion count 混充；
-- repeat-panel instability、panel variance 与 MDD 被报告。
+- 20% CI 缩窄只是统计效率；只有实测 expert minutes 在相同决策质量下减少，才能声称工时节省；
+- task-repeat mismatch 与区间是 core；全榜 panel variance/flip 是有依赖假设的扩展，不保证可识别。
 
 ### 不应再写入的主张
 
@@ -460,11 +455,11 @@ JudgmentBench paired stress test、Fréchet theorem/conditional LP、exact paire
 decision-resolution curves。它能主张：(a) aggregation rule 是 estimand choice；(b) criterion margins
 通常不足以识别 conjunction decision；(c) paired probability audits 与 explicit abstention 是合理发布
 接口；(d) 给出 recommended release fields。它不能主张 Mercor expert-hours savings、APEX rank reversal、
-fresh-panel stability 或 prospective policy transport。以目前证据足够发 arXiv；若投 peer-reviewed
-venue，仍应补齐 standalone manuscript、formal proposition/proofs、registered simulation and code package、
-license/provenance audit 和独立复现。
+fresh-panel stability 或 prospective policy transport。这些证据可以支撑一篇独立稿件，但稿件尚未完成，
+不能把报告合集直接叫作可投论文。主文聚焦 classical bound → conditional APEX application → RuVerBench
+实证，其他分析放附录；补齐notation、proof、相关研究差异和可复现命令后再考虑 arXiv/peer review。
 
-### 必须依赖 Mercor 的 prospective paper
+### 需要新增专家数据、适合与 Mercor 合作的 prospective paper
 
 Mercor paper 的新增证据是 close named-model paired outputs、主 panel + repeat-panel subset、真实 expert
 minutes、registered cost grid、冻结 policy 和 unseen task/model snapshot。其核心 claim 才可能是：某种
@@ -477,14 +472,19 @@ implementation，后者是 adjacent-domain stress test；它们更适合作为 p
 
 ## 10. 最终研究定位
 
-**新颖程度：fellowship 水平中上，method-paper 水平取决于进组后的结果。**
+**新颖程度：适合申请的应用测量问题；不是已获证明的新通用估计理论。**
 
-- 作为 fellowship：问题与 Mercor 资产高度匹配，三个月可交付，public MVP 已展示反证式研究能力，
-  且所需私有字段具体、最小、可操作。
+- 作为 fellowship：问题与 Mercor 资产匹配，core范围明确但依赖专家吞吐，public MVP展示可审查执行力；
+  所需字段具体、可操作，但尚未证明字段集合数学上最小。
 - 作为论文：单纯把 LP、StratPPI、HT、EIF 与 BAI 拼起来不构成新方法。更强 novelty 需要至少一个：
-  conjunctive repeated-run paired estimand 的 finite-sample theorem；multi-expert reference uncertainty 与
-  probability audit 的统一保证；或在真实 APEX professional benchmark 上首次证明 resolution-per-expert-
-  hour 的可重复收益。
+  严谨的benchmark reporting/identification案例研究，或新增multi-expert实证与统一验证设计；不必为了
+  novelty再加入repeated-run theorem。不能未经穷尽检索声称“首次”；工时收益尚未出现。
+
+最近邻包括 [Gao, Sicilia & Shi, Prediction-Powered Evaluation](https://arxiv.org/abs/2608.26638)
+与 [Zouhar et al., Dynamically Allocating Evaluation Effort for Model Ranking](https://arxiv.org/abs/2608.03437)。
+因此 paired allocation/机器标签节省本身不构成新意；本项目应聚焦 aggregation reporting 的信息不足与
+expert-reference 任务级验证。申请前无需把所有新论文都跑一遍；论文若主张新的 acquisition efficiency，
+则必须增加直接匹配的比较，而目前不主张这一点。
 - 对 Mercor：最直接的产出不是“改一个 leaderboard 分数”，而是让每次 benchmark 发布都能回答：
   **这个模型差异在当前 expert budget 下究竟被分辨了吗？还需要审哪些 whole tasks、花多少专家时间？**
 

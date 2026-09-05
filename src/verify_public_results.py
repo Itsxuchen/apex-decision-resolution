@@ -1,22 +1,30 @@
-"""Recompute every quantitative headline exposed in the public proposal.
+"""Recompute the released RuVerBench headlines and illustrative resolution curve.
 
 The release intentionally contains no task text, prompts, justifications, raw
 provider responses, or credentials. The compact CSV is sufficient to audit the
-aggregation claims; the canonical resolution JSON audits the pre-specified
-finite-population design scenario.
+aggregation claims. Exact sampling probabilities are recalculated from the
+declared finite-population scenario and compared with the saved resolution JSON.
+The conditional APEX LP is also re-solved. Retrospective acquisition results have
+separate raw-data-dependent checks and are not recomputed by this entry point.
 """
 
 from __future__ import annotations
 
 import csv
+import argparse
 import json
 import math
 from collections import defaultdict
 from pathlib import Path
 
+from src.decision_resolution_closure import build_decision_resolution_curve
+from src.apex_joint_lp import joint_feasibility_bounds
+
 
 ROOT = Path(__file__).resolve().parents[1]
 PREDICTIONS = ROOT / "data/derived/judge_predictions.csv"
+if not PREDICTIONS.exists():
+    PREDICTIONS = ROOT / "data/processed/public_judge_predictions.csv"
 EVIDENCE = ROOT / "artifacts/reports/fellowship_evidence_synthesis.json"
 RESOLUTION = ROOT / "artifacts/reports/decision_resolution_closure.json"
 
@@ -80,6 +88,9 @@ def load_predictions(path: Path = PREDICTIONS) -> list[dict[str, object]]:
                     "prediction": _as_bool(row["prediction"]),
                 }
             )
+    keys = [(r["run"], r["task_id"], r["criterion_index"]) for r in rows]
+    if len(keys) != len(set(keys)):
+        raise ValueError("duplicate run/task/criterion identity")
     return rows
 
 
@@ -168,7 +179,12 @@ def verify() -> dict[str, object]:
             frozen["pass_at_1"]["task_disagreement_pct"],
         )
 
-    resolution = json.loads(RESOLUTION.read_text())["decision_resolution_curve"]
+    frozen_resolution = json.loads(RESOLUTION.read_text())["decision_resolution_curve"]
+    resolution = build_decision_resolution_curve(
+        population_size=480, margin=0.01, primary_discordance=0.10,
+        budgets=(0.4, 0.6, 0.8), gap_grid_pp=(5.0,), discordance_grid=(0.10,),
+        target_probability=0.80,
+    )
     mrd = {
         int(100 * row["budget_frac"]): float(row["mrd_pp"])
         for row in resolution["mrd"]
@@ -176,6 +192,9 @@ def verify() -> dict[str, object]:
     }
     for budget, expected in {40: 7.916666666666666, 60: 5.833333333333333, 80: 4.166666666666667}.items():
         _close(mrd[budget], expected)
+        frozen = next(r for r in frozen_resolution["mrd"]
+                      if r["discordance"] == 0.1 and int(100*r["budget_frac"]) == budget)
+        _close(mrd[budget], float(frozen["mrd_pp"]))
     five_point = next(
         row
         for row in resolution["rows"]
@@ -184,6 +203,11 @@ def verify() -> dict[str, object]:
         and row["requested_gap_pp"] == 5.0
     )
     _close(float(five_point["correct_resolution_probability"]), 0.17864962076585653)
+    frozen_five_point = next(r for r in frozen_resolution["rows"]
+                            if r["discordance"] == 0.1 and r["budget_frac"] == 0.4
+                            and r["requested_gap_pp"] == 5.0)
+    _close(float(five_point["correct_resolution_probability"]),
+           float(frozen_five_point["correct_resolution_probability"]))
     result["resolution"] = {
         "scenario": "N=480, q=10%, practical margin=1pp; illustrative, not APEX",
         "minimum_gap_pp_for_80pct_resolution": mrd,
@@ -191,13 +215,34 @@ def verify() -> dict[str, object]:
             "correct_resolution_probability"
         ],
     }
+    lp = joint_feasibility_bounds(
+        rho_grid=(0.0, 0.0348, 0.05, 0.10, 0.25, 0.50),
+        include_rate_uncertainty=True, coupling="frechet",
+    )
+    identified = [r["pair"] for r in lp["adjacent_pairs"] if r["ordering_identified"]]
+    if identified != ["Grok 4 - GPT-OSS-120B"]:
+        raise AssertionError(f"conditional LP ordering result drifted: {identified}")
+    if any(r["correction_sign_identified"] != "not_identified" for r in lp["models"]):
+        raise AssertionError("conditional correction-sign identification changed")
+    result["conditional_lp"] = {
+        "adjacent_orderings_unidentified": 7 - len(identified),
+        "identified_pair": identified[0],
+        "solver_validation": lp["solver_validation"],
+        "scope": "declared transition/rate/rho model; not a confidence interval",
+    }
     return result
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output-json", type=Path)
+    args = parser.parse_args()
     result = verify()
+    if args.output_json is not None:
+        args.output_json.parent.mkdir(parents=True, exist_ok=True)
+        args.output_json.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print(json.dumps(result, indent=2, sort_keys=True))
-    print("PASS: all public proposal headline values reproduce exactly.")
+    print("PASS: RuVerBench, illustrative resolution, and conditional LP headline claims recomputed.")
 
 
 if __name__ == "__main__":

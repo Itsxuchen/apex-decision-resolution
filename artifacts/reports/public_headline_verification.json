@@ -1,0 +1,56 @@
+{
+  "conditional_lp": {
+    "adjacent_orderings_unidentified": 6,
+    "identified_pair": "Grok 4 - GPT-OSS-120B",
+    "scope": "declared transition/rate/rho model; not a confidence interval",
+    "solver_validation": {
+      "max_equality_abs_residual": 6.307503438020364e-11,
+      "max_inequality_violation": 5.795620005504796e-09,
+      "scenarios": 54
+    }
+  },
+  "resolution": {
+    "five_point_gap_resolution_probability_at_40pct": 0.17864962076585653,
+    "minimum_gap_pp_for_80pct_resolution": {
+      "40": 7.916666666666666,
+      "60": 5.833333333333333,
+      "80": 4.166666666666666
+    },
+    "scenario": "N=480, q=10%, practical margin=1pp; illustrative, not APEX"
+  },
+  "runs": {
+    "AC DeepSeek v4-pro": {
+      "category_macro_bacc": 0.8804782577544,
+      "criteria": 843,
+      "disagreement_pct": 14.285714285714285,
+      "mean_bias_pp": -0.8038548752834385,
+      "pass_bias_pp": -0.952380952380949,
+      "tasks": 210
+    },
+    "AC Qwen-plus": {
+      "category_macro_bacc": 0.7033927249224672,
+      "criteria": 843,
+      "disagreement_pct": 19.523809523809526,
+      "mean_bias_pp": 4.948979591836733,
+      "pass_bias_pp": 9.999999999999998,
+      "tasks": 210
+    },
+    "DR Gemini 3.1 Pro": {
+      "category_macro_bacc": 0.9312003823638124,
+      "criteria": 1615,
+      "disagreement_pct": 3.5211267605633805,
+      "mean_bias_pp": 4.478281200526441,
+      "pass_bias_pp": 2.112676056338028,
+      "tasks": 284
+    },
+    "DR Qwen-plus": {
+      "category_macro_bacc": 0.8393651483483435,
+      "criteria": 1615,
+      "disagreement_pct": 10.915492957746478,
+      "mean_bias_pp": 14.408586758679965,
+      "pass_bias_pp": 8.802816901408452,
+      "tasks": 284
+    }
+  },
+  "total_criteria": 4916
+}

@@ -1,5 +1,7 @@
 # P0 decision-resolution audit
 
+Reviewed 2026-09-05. Numerical experiments are unchanged; expert-reference, outcome-support and feasibility contracts are updated. See [readiness review](../../docs/evidence_readiness.md).
+
 ## Bottom line
 
 All five requested P0 checks are now implemented. The core paper survives, but one claim becomes narrower: StratPPI's favorable nominal-95% width ratio must be replaced by the coverage-matched number below. JudgmentBench confirms that pairing helps after holding the weighting grain fixed, while aggregation changes the contrast's sign and precision; both aggregations remain unresolved. The APEX theorem is structural; the numerical LP remains a conditional sensitivity exercise.
@@ -9,6 +11,10 @@ All five requested P0 checks are now implemented. The core paper survives, but o
 Let `C=[L_Delta,U_Delta]` be a confidence set for the paired gap and fix the practical margin `delta_0` before inspecting outcomes. Declare A better if `L_Delta>delta_0`, B better if `U_Delta<-delta_0`, equivalent if `C` is contained in the equivalence band, and unresolved otherwise. If `C` has uniform `1-alpha` coverage under the declared design, any incorrect resolved declaration implies that the true gap is outside `C`; therefore the probability of any wrong resolved declaration is at most `alpha`. Using the same two-sided 95% interval for equivalence is conservative relative to a conventional 5% TOST.
 
 This guarantee applies to the exact paired-SRS interval under its registered finite-population design. The 93%-97% Monte Carlo coverage gate used for candidate methods is an empirical screen, not an exact or prospective guarantee. Repeatedly inspecting pointwise intervals and stopping at the first resolved budget would also invalidate the guarantee; a terminal budget, alpha-spending plan, or anytime-valid confidence sequence must be pre-specified.
+
+The bound is unconditional over registered audit samples, conditional on fixed benchmark outputs and observed expert labels. It is not P(wrong | resolved) <= alpha and does not automatically cover resampling experts or agent runs.
+
+The implemented trinary interval requires one fixed binary task verdict per arm: D_t in {-1,0,1}. Means over repeated runs or Mean Criteria require a different, support-appropriate interval; counting criteria or runs as independent tasks is invalid.
 
 ## 2. Coverage-matched efficiency
 
@@ -51,7 +57,9 @@ For a probability sample of paired task differences, write the finite population
 
 ## 6. Expert-reference and cost contracts
 
-The current three-expert majority defines `Delta^(3,obs)`, conditional on the panel that was actually assigned. It measures within-panel disagreement but does not, by itself, propagate fresh-panel uncertainty. The fellowship design therefore assigns all audited tasks to a primary three-expert panel and a probability sample of tasks to an independent second three-expert panel. The repeated subset estimates panel-to-panel variance and the probability that a fresh panel changes the final decision, subject to a registered target expert population and exchangeability assumptions.
+The current three-expert majority defines `Delta^(3,obs)`, conditional on the panel that was actually assigned. It measures within-panel disagreement but does not, by itself, propagate fresh-panel uncertainty. The fellowship design therefore assigns all audited tasks to a primary three-expert panel and a probability sample of tasks to an independent second three-expert panel. The repeated subset directly estimates task-verdict mismatch and mean paired-contribution changes. Full-benchmark decision-flip probabilities remain model-dependent unless cross-task panel dependence is identified through additional replication; exchangeability alone does not suffice.
+
+The proposed core uses 20 calibration tasks, 80 fully primary-labeled heldout paired tasks and a 20-task repeat-panel subset: approximately 2,923–3,167 individual criterion ratings at APEX-Agents' planning mean k=4.06, before QC/rework. The 80-task reference supports protocol validation on that subset, not certification of the 480-task board. A full 480-task primary reference alone would require about 11,693 ratings.
 
 Cost is observed expert minutes (plus adjudication and quality-control time), not the number of criteria. `C_star` is the lowest measured cost among pre-specified budgets that produces a valid non-unresolved decision and passes the coverage, bias, and reference-stability gates. Judge/API spend and latency are reported separately.
 

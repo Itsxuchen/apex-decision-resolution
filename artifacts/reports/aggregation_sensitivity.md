@@ -1,5 +1,8 @@
 # The aggregation rule decides whether judge validation certifies anything
 
+> Reviewed 2026-09-05: raw distortions remain current; correction and uncertainty claims remain
+> partially superseded as noted below. Current numbers and scope: [synthesis](fellowship_evidence_synthesis.md).
+
 > **Status note (2026-09-03): partially superseded.** The raw Mean Criteria and
 > Pass@1 comparisons remain valid. The earlier Mean Criteria correction pooled
 > criterion-level error rates even though the reported metric is task-uniform; that

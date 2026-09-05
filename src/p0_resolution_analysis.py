@@ -65,6 +65,16 @@ def four_state_error_contract(alpha: float = 0.05) -> dict:
             "Requiring a two-sided 1-alpha confidence interval to fit inside the equivalence "
             "band is conservative relative to the conventional alpha-level TOST construction."
         ),
+        "conditioning_boundary": (
+            "The bound is unconditional over registered audit samples, conditional on fixed "
+            "benchmark outputs and observed expert labels. It is not P(wrong | resolved) <= alpha "
+            "and does not automatically cover resampling experts or agent runs."
+        ),
+        "outcome_support": (
+            "The implemented trinary interval requires one fixed binary task verdict per arm: "
+            "D_t in {-1,0,1}. Means over repeated runs or Mean Criteria require a different, "
+            "support-appropriate interval; counting criteria or runs as independent tasks is invalid."
+        ),
         "sequential_note": (
             "Repeatedly inspecting pointwise intervals and stopping at the first resolved "
             "look does not preserve this guarantee. Use one pre-specified terminal budget, "
@@ -99,6 +109,10 @@ def expert_reference_contract() -> dict:
             "P_Pnew{Decision^(3,Pnew) differs from Decision^(3,observed)} and the corresponding "
             "panel-to-panel variance in the paired gap."
         ),
+        "directly_estimable_target": (
+            "A probability-sampled repeat subset estimates task-verdict panel mismatch and the "
+            "mean change in paired task contributions under the registered panel protocol."
+        ),
         "design": (
             "Use one primary three-expert panel on all audited tasks and assign a probability "
             "sample of tasks to an independent second three-expert panel; retain individual "
@@ -106,8 +120,10 @@ def expert_reference_contract() -> dict:
         ),
         "identification_boundary": (
             "One observed three-person majority can measure within-panel disagreement but cannot "
-            "nonparametrically identify fresh-panel decision stability. The repeat-panel subset "
-            "and a declared expert-population/exchangeability assumption are required."
+            "nonparametrically identify fresh-panel decision stability. Even one independent "
+            "second panel on a task subset does not identify the joint distribution of a full "
+            "benchmark decision. That requires cross-task panel-dependence assumptions or "
+            "additional full-panel replications. Population exchangeability alone is insufficient."
         ),
         "variance_boundary": (
             "Task, judge, expert-panel, and agent-run uncertainty are variance facets with "
@@ -135,6 +151,35 @@ def cost_resolution_contract() -> dict:
         "sequential_boundary": (
             "A data-dependent first-crossing cost is valid only with an alpha-spending design or "
             "an anytime-valid confidence sequence; pointwise confidence intervals are insufficient."
+        ),
+    }
+
+
+def fellowship_design_contract() -> dict:
+    """Planning counts, not observed cost or a power calculation for APEX."""
+    k = 4.06  # Published APEX-Agents planning average, not APEX-Accounting.
+    pilot_low, pilot_high = (20 * arms * 3 * k for arms in (2, 3))
+    reference = 80 * 2 * 3 * k
+    repeat = 20 * 2 * 3 * k
+    return {
+        "status": "proposed; contingent on expert access and throughput",
+        "fixed_runs_per_arm_task": 1,
+        "pilot_tasks": 20,
+        "pilot_arms": [2, 3],
+        "heldout_tasks": 80,
+        "repeat_paired_tasks": 20,
+        "planning_mean_criteria": k,
+        "pilot_judgments": [round(pilot_low), round(pilot_high)],
+        "heldout_primary_judgments": round(reference),
+        "repeat_panel_judgments": round(repeat),
+        "total_judgments": [round(pilot_low + reference + repeat),
+                            round(pilot_high + reference + repeat)],
+        "full_480_primary_judgments": round(480 * 2 * 3 * k),
+        "boundary": (
+            "The 80-task fully labeled heldout subset is the finite population for core audit "
+            "validation, not a certification of the 480-task leaderboard. Select size and pair "
+            "before inspecting heldout labels. Record actual k and expert minutes; quality "
+            "control and rework add cost. Small discordant counts may leave all budgets unresolved."
         ),
     }
 
@@ -423,6 +468,7 @@ def build_result() -> dict:
         "decision_framework": four_state_error_contract(),
         "expert_reference": expert_reference_contract(),
         "cost_resolution": cost_resolution_contract(),
+        "fellowship_design": fellowship_design_contract(),
         "coverage_width": frontier,
         "judgmentbench": judgment,
         "lp_assumption_ladder": lp,
@@ -457,6 +503,9 @@ def write_report(result: dict, path: Path) -> None:
     lines = [
         "# P0 decision-resolution audit",
         "",
+        "Reviewed 2026-09-05. Numerical experiments are unchanged; expert-reference, outcome-support "
+        "and feasibility contracts are updated. See [readiness review](../../output/research_readiness_review.md).",
+        "",
         "## Bottom line",
         "",
         "All five requested P0 checks are now implemented. The core paper survives, but one "
@@ -483,6 +532,10 @@ def write_report(result: dict, path: Path) -> None:
             "pointwise intervals and stopping at the first resolved budget would also invalidate "
             "the guarantee; a terminal budget, alpha-spending plan, or anytime-valid confidence "
             "sequence must be pre-specified.",
+            "",
+            four_state_error_contract()["conditioning_boundary"],
+            "",
+            four_state_error_contract()["outcome_support"],
             "",
             "## 2. Coverage-matched efficiency",
         "",
@@ -564,9 +617,16 @@ def write_report(result: dict, path: Path) -> None:
             "that was actually assigned. It measures within-panel disagreement but does not, by "
             "itself, propagate fresh-panel uncertainty. The fellowship design therefore assigns "
             "all audited tasks to a primary three-expert panel and a probability sample of tasks "
-            "to an independent second three-expert panel. The repeated subset estimates panel-to-"
-            "panel variance and the probability that a fresh panel changes the final decision, "
-            "subject to a registered target expert population and exchangeability assumptions.",
+            "to an independent second three-expert panel. The repeated subset directly estimates "
+            "task-verdict mismatch and mean paired-contribution changes. Full-benchmark decision-"
+            "flip probabilities remain model-dependent unless cross-task panel dependence is "
+            "identified through additional replication; exchangeability alone does not suffice.",
+            "",
+            "The proposed core uses 20 calibration tasks, 80 fully primary-labeled heldout paired "
+            "tasks and a 20-task repeat-panel subset: approximately 2,923–3,167 individual criterion "
+            "ratings at APEX-Agents' planning mean k=4.06, before QC/rework. The 80-task reference "
+            "supports protocol validation on that subset, not certification of the 480-task board. "
+            "A full 480-task primary reference alone would require about 11,693 ratings.",
             "",
             "Cost is observed expert minutes (plus adjudication and quality-control time), not the "
             "number of criteria. `C_star` is the lowest measured cost among pre-specified budgets "

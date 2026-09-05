@@ -1,5 +1,10 @@
 # What would a benchmark have to publish before its own leaderboard became identified?
 
+> WITHDRAWN AS AN EMPIRICAL DISCLOSURE-BENEFIT ESTIMATE — reviewed 2026-09-05.
+> D2 fixes uncertain rates and D3 adds a dependence restriction, not merely observed new fields.
+> The 5.18 pp / 68% ladder below is a historical counterfactual calculation, not demonstrated
+> value of disclosure. Current assumption-sensitive interpretation: [P0 audit](p0_resolution_analysis.md).
+
 > **Status note (2026-09-03): retain as conditional sensitivity, not realized value.**
 > The LP is useful for asking which missing fields can tighten an identified set, but its
 > D2 exact-rate and D3 dependence scenarios are counterfactual disclosure regimes rather
@@ -76,7 +81,7 @@ cross-arm dependence — and on its own it moves ordering from 1/7 to 3/7, match
 disclosure achieves.
 
 This is a mildly deflating result for the rest of this project, and it should be said
-plainly. The dependence structure that §2b and §3 of the [evidence master](evidence_master.md)
+plainly. The dependence structure that §2b and §3 of the historical evidence master (not distributed)
 spend most of their effort on is real, is unpublished, and is worth 17% of the identified
 set. The panel size, which every benchmark already knows how to expand, is worth 60%.
 

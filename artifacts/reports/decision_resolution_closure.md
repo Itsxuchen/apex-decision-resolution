@@ -1,5 +1,9 @@
 # Decision-resolution closure
 
+Reviewed 2026-09-05. This is a public-data design/stress-test report, not completed Mercor validation. See [current design review](../../docs/evidence_readiness.md).
+
+The N=480 design curve is illustrative and does not power the proposed 80-task heldout prototype. Exact trinary inference conditions on one fixed binary output per arm/task and observed panel labels. It does not cover run-averaged scores or fresh expert panels without additional methodology. A repeat-panel subset measures task instability; full-board panel-flip probabilities require a cross-task dependence model or more complete replication.
+
 ## Bottom line
 
 The four conceptual loops are now closed in code, but the evidence boundary remains deliberately asymmetric. The decision curve is an exact design calculation under declared finite-population scenarios; the acquisition comparison is a retrospective 30-task JudgmentBench stress test; the APEX application remains conditional partial identification. None is a prospective Mercor cost-saving estimate.

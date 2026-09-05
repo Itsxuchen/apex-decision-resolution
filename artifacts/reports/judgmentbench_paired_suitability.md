@@ -1,5 +1,10 @@
 # JudgmentBench paired-gap suitability check
 
+Reviewed 2026-09-05: numeric results retained. This is a 30-task, constructed-arm, retrospective stress
+test, not the planned 80-task named-model validation. Bootstrap/asymptotic task-mean intervals here
+are distinct from the binary trinary exact interval used in the illustrative N=480 curve.
+See the [current review and reference design](../../docs/evidence_readiness.md).
+
 ## Bottom line
 
 JudgmentBench supplies genuinely aligned expert and LLM rubric scores on the same legal tasks, so it can test paired-gap algebra and task-cluster uncertainty. It does not supply named solver-model arms or three experts for every identical output pair. It is therefore an external stress test, not empirical validation of the proposed APEX paired-model audit policy.

@@ -1098,16 +1098,22 @@ def plot_audit_screen(screens: dict[str, dict], out: Path) -> None:
 
 
 def plot_method_fusion(out: Path) -> None:
+    """Static report flow: distinguish fixed-reference inference from panel sensitivity.
+
+    Chart contract: four ordered protocol stages, no empirical axes or invented data;
+    retain the report's native Matplotlib footprint, neutral/blue palette and numbered
+    stages so meaning does not depend on color. The footer explicitly rejects minimality.
+    """
     _set_plot_style()
     fig, ax = plt.subplots(figsize=(15.2, 5.7))
     ax.set_xlim(0, 15.2)
     ax.set_ylim(0, 5.7)
     ax.axis("off")
     stages = [
-        (0.35, "1  Reference", "Expert-majority estimand\nPartial-identification LP", "#DBEAFE"),
-        (4.05, "2  Acquisition", "Whole paired tasks\nStratPPI / ASI / Ao", "#DCFCE7"),
-        (7.75, "3  Estimation + validity", "Task-PPI / EIF / HT\nNoisy-but-Valid / CS", "#FFEDD5"),
-        (11.45, "4  Decision", "Paired model gap\nResolve / equivalence /\nunresolved", "#F3E8FF"),
+        (0.35, "1  Reference", "Observed 3-expert majority\nRepeat subset: task stability", "#DBEAFE"),
+        (4.05, "2  Acquisition", "Whole paired tasks\nSRS + one frozen candidate", "#F1F5F9"),
+        (7.75, "3  Estimation + validity", "R=1: exact paired SRS\nPPI / StratPPI: empirical gate", "#F1F5F9"),
+        (11.45, "4  Decision", "Gap + interval + decision\nExpert minutes; unresolved", "#DBEAFE"),
     ]
     for x, title, body, color in stages:
         box = FancyBboxPatch(
@@ -1142,8 +1148,8 @@ def plot_method_fusion(out: Path) -> None:
     ax.text(
         7.60,
         0.90,
-        "Minimum release contract: task/model/run IDs · criterion count and failure count · individual expert labels\n"
-        "audit inclusion probabilities · paired outcomes",
+        "Recommended fields (not a proven minimal set): task/model/run IDs · criterion outcomes · inclusion probabilities\n"
+        "individual expert labels · repeat-panel assignments · paired outcomes · measured expert minutes",
         ha="center",
         va="center",
         fontsize=10.5,
@@ -1151,7 +1157,7 @@ def plot_method_fusion(out: Path) -> None:
     ax.text(
         7.6,
         5.15,
-        "A coherent proposal can fuse existing methods by assigning each one a distinct statistical job",
+        "Task-aligned audit workflow and reference-replication boundary",
         ha="center",
         fontsize=15,
         fontweight="bold",
@@ -1159,7 +1165,7 @@ def plot_method_fusion(out: Path) -> None:
     ax.text(
         7.6,
         4.75,
-        "The contribution is the task-aligned interface and validation protocol—not another generic PPI estimator.",
+        "Fixed-output audit inference is conditional on observed labels; a repeat subset does not identify full-board panel flips.",
         ha="center",
         fontsize=10.5,
         color="#475569",

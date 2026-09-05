@@ -8,6 +8,8 @@ from src.apex_joint_lp import joint_feasibility_bounds
 from src.p0_resolution_analysis import (
     exact_paired_interval_coverage,
     four_state_error_contract,
+    expert_reference_contract,
+    fellowship_design_contract,
     paired_trinary_finite_population_interval,
 )
 
@@ -58,3 +60,22 @@ def test_four_state_contract_separates_exact_guarantee_from_empirical_gate():
     assert "anytime-valid" in contract["sequential_note"]
     with pytest.raises(ValueError, match="strictly"):
         four_state_error_contract(alpha=0.0)
+
+
+def test_fellowship_reference_budget_includes_full_validation_and_repeats():
+    design = fellowship_design_contract()
+    assert design["pilot_judgments"] == [487, 731]
+    assert design["heldout_primary_judgments"] == 1949
+    assert design["repeat_panel_judgments"] == 487
+    assert design["total_judgments"] == [2923, 3167]
+    assert design["full_480_primary_judgments"] == 11693
+    assert design["fixed_runs_per_arm_task"] == 1
+
+
+def test_expert_replication_is_not_automatically_full_board_identification():
+    contract = expert_reference_contract()
+    assert "task-verdict" in contract["directly_estimable_target"]
+    assert "exchangeability alone is insufficient" in contract["identification_boundary"]
+    contract = four_state_error_contract()
+    assert "not P(wrong | resolved)" in contract["conditioning_boundary"]
+    assert "Means over repeated runs" in contract["outcome_support"]

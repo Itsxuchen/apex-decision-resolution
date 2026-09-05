@@ -1,5 +1,9 @@
 # APEX joint feasibility LP
 
+> Reviewed 2026-09-05: retained as conditional partial identification, not a confidence interval
+> or a universally sharp nonparametric set. The six-of-seven conclusion is conditional on the
+> stated transition model and sensitivity support. See [P0 assumption ladder](p0_resolution_analysis.md).
+
 ## Bottom line
 
 This analysis replaces incompatible per-model extrema with one shared-capacity latent-transition LP. All eight models must use the same criteria-count distribution, which exactly matches APEX's published k=1, k=2, mean-k, and support pins.

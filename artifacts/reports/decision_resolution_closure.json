@@ -1751,5 +1751,14 @@
     "proposition_1": "Sharp Frechet conjunction bounds given criterion marginals and unrestricted within-task copula",
     "corollary": "Pairwise ordering is not point identified when feasible gap values cross the decision boundary",
     "apex_application": "Conditional LP sensitivity set under released margins plus declared transition restrictions"
+  },
+  "review": {
+    "as_of": "2026-09-05",
+    "scope": "interpretation and contract refresh, not a new experiment",
+    "canonical_review": "docs/evidence_readiness.md",
+    "numeric_payload_sha256": "c5f2382dd6960b35b31b7166be5d5345cbae7a9665c682ad85e5d499736ddc65",
+    "experiment_reexecuted_by_this_script": false,
+    "exact_boundary": "fixed observed labels, one binary verdict per arm/task; audit SRS only",
+    "expert_boundary": "repeat subset is not full-board panel-flip identification"
   }
 }

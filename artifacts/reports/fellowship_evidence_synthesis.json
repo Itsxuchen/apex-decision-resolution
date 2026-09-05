@@ -1758,5 +1758,19 @@
         }
       ]
     }
+  },
+  "review": {
+    "as_of": "2026-09-05",
+    "scope": "interpretation and contract refresh, not a new experiment",
+    "canonical_review": "docs/evidence_readiness.md",
+    "numeric_payload_sha256": "27c745a2aaf74ee73967e5e7e736e087d10f92bd9dd4c2f74fe5c2cc5c173a55",
+    "experiment_reexecuted_by_this_script": false,
+    "exact_boundary": "fixed observed labels, one binary verdict per arm/task; audit SRS only",
+    "expert_boundary": "repeat subset is not full-board panel-flip identification",
+    "additional_result_files": [
+      "p0_resolution_analysis.json",
+      "decision_resolution_closure.json",
+      "judgmentbench_paired_suitability.json"
+    ]
   }
 }

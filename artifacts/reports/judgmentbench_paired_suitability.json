@@ -183,5 +183,14 @@
       "path": "data/raw/judgmentbench/rubric_items.csv",
       "sha256": "9afb9e3e82e536e30a9021aacd1ae0167ad2c6c5fd71693df11cf4da0a03ba18"
     }
+  },
+  "review": {
+    "as_of": "2026-09-05",
+    "scope": "interpretation and contract refresh, not a new experiment",
+    "canonical_review": "docs/evidence_readiness.md",
+    "numeric_payload_sha256": "2653ecbdeb122dfd8dd16294ef58b6c27aa696120f969cd8bfab02699069e113",
+    "experiment_reexecuted_by_this_script": false,
+    "exact_boundary": "fixed observed labels, one binary verdict per arm/task; audit SRS only",
+    "expert_boundary": "repeat subset is not full-board panel-flip identification"
   }
 }

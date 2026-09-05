@@ -14,6 +14,8 @@
     },
     "unified_implication": "If C has uniform coverage P(Delta in C) >= 1-alpha under the declared sampling design, every incorrect non-unresolved declaration implies Delta is not in C; hence P(any wrong resolved declaration) <= alpha.",
     "equivalence_note": "Requiring a two-sided 1-alpha confidence interval to fit inside the equivalence band is conservative relative to the conventional alpha-level TOST construction.",
+    "conditioning_boundary": "The bound is unconditional over registered audit samples, conditional on fixed benchmark outputs and observed expert labels. It is not P(wrong | resolved) <= alpha and does not automatically cover resampling experts or agent runs.",
+    "outcome_support": "The implemented trinary interval requires one fixed binary task verdict per arm: D_t in {-1,0,1}. Means over repeated runs or Mean Criteria require a different, support-appropriate interval; counting criteria or runs as independent tasks is invalid.",
     "sequential_note": "Repeatedly inspecting pointwise intervals and stopping at the first resolved look does not preserve this guarantee. Use one pre-specified terminal budget, an alpha-spending plan over fixed looks, or an anytime-valid confidence sequence.",
     "evidence_classes": {
       "exact_design_based": "A finite-population interval whose coverage is proved uniformly under the registered probability-sampling design transfers the alpha guarantee to the four-state decision.",
@@ -24,8 +26,9 @@
     "observed_panel_estimand": "Delta^(3,obs): paired benchmark gap after the pre-specified majority vote of the three experts actually assigned to every audited criterion.",
     "protocol_replication_estimand": "The distribution of Delta^(3,P) and the final decision over a fresh three-expert panel P sampled from the registered qualified-expert population.",
     "stability_target": "P_Pnew{Decision^(3,Pnew) differs from Decision^(3,observed)} and the corresponding panel-to-panel variance in the paired gap.",
+    "directly_estimable_target": "A probability-sampled repeat subset estimates task-verdict panel mismatch and the mean change in paired task contributions under the registered panel protocol.",
     "design": "Use one primary three-expert panel on all audited tasks and assign a probability sample of tasks to an independent second three-expert panel; retain individual labels, panel identifiers, expert identifiers, time, and pre-adjudication responses.",
-    "identification_boundary": "One observed three-person majority can measure within-panel disagreement but cannot nonparametrically identify fresh-panel decision stability. The repeat-panel subset and a declared expert-population/exchangeability assumption are required.",
+    "identification_boundary": "One observed three-person majority can measure within-panel disagreement but cannot nonparametrically identify fresh-panel decision stability. Even one independent second panel on a task subset does not identify the joint distribution of a full benchmark decision. That requires cross-task panel-dependence assumptions or additional full-panel replications. Population exchangeability alone is insufficient.",
     "variance_boundary": "Task, judge, expert-panel, and agent-run uncertainty are variance facets with interactions and covariances; they must not be added as four scalar uncertainties without an orthogonality model."
   },
   "cost_resolution": {
@@ -900,5 +903,38 @@
   "publication_scope": {
     "public_only_paper": "Supported as a bounded measurement-and-identification audit using RuVerBench, released APEX margins, JudgmentBench, exact paired design calculations, and a recommended release schema. It must not claim prospective expert-cost savings.",
     "mercor_only_extension": "Requires close-model paired APEX outputs, task-linked individual expert labels, an independent repeat-panel subset, observed expert time/cost, and a frozen prospective task or model-snapshot holdout."
+  },
+  "fellowship_design": {
+    "status": "proposed; contingent on expert access and throughput",
+    "fixed_runs_per_arm_task": 1,
+    "pilot_tasks": 20,
+    "pilot_arms": [
+      2,
+      3
+    ],
+    "heldout_tasks": 80,
+    "repeat_paired_tasks": 20,
+    "planning_mean_criteria": 4.06,
+    "pilot_judgments": [
+      487,
+      731
+    ],
+    "heldout_primary_judgments": 1949,
+    "repeat_panel_judgments": 487,
+    "total_judgments": [
+      2923,
+      3167
+    ],
+    "full_480_primary_judgments": 11693,
+    "boundary": "The 80-task fully labeled heldout subset is the finite population for core audit validation, not a certification of the 480-task leaderboard. Select size and pair before inspecting heldout labels. Record actual k and expert minutes; quality control and rework add cost. Small discordant counts may leave all budgets unresolved."
+  },
+  "review": {
+    "as_of": "2026-09-05",
+    "scope": "interpretation and contract refresh, not a new experiment",
+    "canonical_review": "docs/evidence_readiness.md",
+    "numeric_payload_sha256": "537b8ff15488c284f0ec69419d82dc3ebb2efe35d20b80fb20dd681da7822a1b",
+    "experiment_reexecuted_by_this_script": false,
+    "exact_boundary": "fixed observed labels, one binary verdict per arm/task; audit SRS only",
+    "expert_boundary": "repeat subset is not full-board panel-flip identification"
   }
 }

@@ -1,5 +1,8 @@
 # Frozen policy, held-out evaluation, full baseline stack
 
+> Reviewed 2026-09-05: still superseded for application claims. The later
+> [coverage-matched P0 comparison](p0_resolution_analysis.md) is canonical; no stable adjacent-budget gain survives.
+
 > **Status note (2026-09-03): superseded for proposal claims.** This version used one
 > train/evaluation split, an acquisition score whose error-direction mapping was not a
 > valid posterior task-error risk, and variance formulas that did not consistently match
@@ -17,7 +20,7 @@ Generated 2026-09-03. Zero API cost. Regenerate with
 
 ## What changed and why
 
-The earlier acquisition experiment ([`acquisition_policy.md`](acquisition_policy.md))
+The earlier acquisition experiment (`acquisition_policy.md` (historical local-workspace experiment))
 fitted the judge's error rates on the same released-gold population it then scored on. Its
 own docstring said so. That established feasibility and nothing more: a policy tuned on the
 data it is graded on can look efficient without being able to repeat it on data it has not

@@ -2,7 +2,7 @@
 
 ## Mercor APEX Fellowship 项目完整技术报告
 
-**版本：2026-09-03**  
+**版本：2026-09-05；本轮更新解释、复现与拟议设计，未新增 API 实验**
 **证据范围：公开数据、公开 APEX 统计、本地可复现分析；不包含未公开 Mercor expert labels**
 
 ## 执行摘要
@@ -26,9 +26,11 @@
 5. 一个 exact paired finite-population interval 在声明的 SRS 设计下可提供错误率保证；候选 PPI/HT
    方法的 93%–97% Monte Carlo coverage 只是一项 empirical gate，不能冒充 exact guarantee。
 
-所以 public-method 侧已经闭环。下一步不是继续堆模拟，而是由 Mercor 数据验证两个公开数据无法回答的
-问题：重新抽取 expert panel 会不会改变决策，以及哪种审计设计能以最低的**实测 expert minutes**得到
-有效的非-unresolved 决策。
+公开证据已足够支持一份有边界的 fellowship 申请，但不等于独立论文或复现包已经完工。本轮重新执行
+RuVerBench headline 与 exact resolution 概率计算，修正了旧 verifier 只读取 resolution JSON 的不足。
+研究尚未验证 fresh-panel 的全榜决策稳定性，也没有证明专家工时节省。当前状态、报告目录和剩余动作见
+[研究就绪度审查](../../docs/evidence_readiness.md)。下一阶段先验证任务级 panel replication，
+再检验审计设计能否改善**实测 expert minutes**与有效决策之间的关系。
 
 ### 数据与执行账本
 
@@ -173,7 +175,7 @@ StratPPI 反而比 exact SRS 宽 1.2%；20% 时才保留 24.6% 单点优势。
 **图 6. Resolution 而非强制 ranking。** 左图是情景设计计算；右图是小 `N` retrospective stress test。
 后者的高 unresolved rate 主要是 safe abstention，但 correct equivalence resolution 仍接近零。
 
-### 2.1 对 Opus/Fable 新批评的数学复核
+### 2.1 配对设计几何的数学复核
 
 批评抓对了三个方向：proposal 必须是一页、`unresolved` 应上升为产品输出、并且 practical margin、paired
 discordance 与 audit budget 共同决定可分辨性。但其“七对里六对不可分辨”和“4.6pp 只需约 38% audit”
@@ -257,10 +259,17 @@ margin 边界在非完整审计下形成严重的 finite-sample resolution dead 
 `P`。研究对象是 `Δ^(3,P)` 的分布与：
 
 \[
-q_{panel}=P_P\{d(\Delta^{(3,P)})\ne d(\Delta^{(3,obs)})\}.
+q_{panel,S}=P_P\{d(C_S^{(3,P)})\ne d(C_S^{(3,obs)})\}.
 \]
 
-这回答：**如果重复同一个专家协议，decision 稳不稳定？**
+这里 `d` 的输入是 interval `C`，不是点估计 `Delta`；`S` 固定一次审计样本与 terminal budget。
+如果还对抽样 `S` 积分，必须另写成 `q_panel,audit` 并声明联合设计。该量是完整 benchmark 决策的研究
+目标，不是只有一个 task subset 重复 panel 就自动识别的可交付数字。
+
+core 可直接估计的是 `r_task = E_t P(Z_t^(P2) != Z_t^(P1))`，以及重复 panel 使 paired task
+contribution 改变的均值，按 repeat inclusion probabilities 加权。它回答**任务判断对重抽 panel 有多敏感**。
+全榜 `Delta` 的方差与 decision-flip probability 还取决于跨任务共享专家产生的协方差；需要额外整榜重复，
+或明确的 conditional-independence / crossed-rater model。expert exchangeability 单独不够。
 
 ### 4.3 为什么一组三人不够
 
@@ -271,8 +280,15 @@ q_{panel}=P_P\{d(\Delta^{(3,P)})\ne d(\Delta^{(3,obs)})\}.
 - 预先概率抽取的 task subset：independent replication panel 3 人；
 - 尽量不重叠专家；所有 labels 在 adjudication 前保存；
 - 保存 expert ID、panel ID、task/model/run/criterion ID、time、confidence、ambiguity code；
-- 用 hierarchical/G-theory model 估 task、rater、panel、run 和 interaction components；
-- 报告 observed-panel gap、panel-to-panel variance、decision-change probability 与 MDD。
+- core 先报告 task-panel mismatch、paired contribution shift 与其抽样区间；小样本可能区间很宽；
+- G-theory/crossed-rater model 是有充分 assignment support 才做的扩展，不承诺同时识别所有方差分量；
+- 全榜 panel variance / decision-change probability 若用模型估计，应另标 model-dependent sensitivity。
+
+**Exact inference 的支持集边界：** core 每个 model/task 固定一条输出，所以 paired contribution 是
+`{-1,0,+1}`。对 repeated runs 的均值或 Mean Criteria，不能直接沿用本项目 trinary hypergeometric
+interval，必须采用适配 bounded contributions 与 task clusters 的区间。exact coverage 是给定当前
+输出和 observed panel 后、对 SRS audit 抽样成立；不是对 fresh experts 自动成立，也不是
+`P(wrong | resolved) <= 5%`。
 
 `U_task + U_judge + U_expert + U_run` 只能作为概念清单，不能把四个标量直接相加。正式 variance 必须用
 law of total variance 或多面 G-theory/hierarchical decomposition，并保留 covariance/interactions。
@@ -335,48 +351,6 @@ crossing 定义，就必须使用 CS 或 alpha spending。
 高价值资产；但是否足以直接估计最终 leaderboard decision 的 fresh-panel flip probability，仍取决于
 assignment、task linking 和 panel sampling design，不能仅由论文中的聚合 agreement 统计断言。
 
-## 7. GPT 附件的理解审计
-
-### 7.1 理解正确的部分
-
-附件正确抓住了项目主轴：criterion validation 不是最终对象，final object 是 task/leaderboard decision；
-identifiable 不等于 resolvable；aggregation rule、paired design、expert uncertainty 和 cost 都必须与 final
-estimand 对齐。它也正确判断：PPI、StratPPI、Active Statistical Inference 和 Ao 都应作为组件或 baseline，
-不是 novelty；公开数据可以支撑 measurement/identification paper，但 Mercor-only evidence 才能支撑
-real expert-cost claim。
-
-它对每一步实验的解释大体正确：RuVerBench 验证 aggregation risk；APEX LP 验证 public margins 的识别
-边界；cross-fitted audits 验证 candidate 是否在相同 coverage 下省宽度；JudgmentBench 验证 pairing 和
-aggregation；exact interval 与 resolution curve把统计区间变成 operational decision。
-
-### 7.2 需要修正的部分
-
-1. **“第一次 CI 进入 decision region 就停止”不自动有效。** 若反复看 ordinary CI，整体 wrong-decision
-   rate 会膨胀。必须改成 terminal look、alpha spending 或 anytime-valid CS。
-2. **三人 majority 不等于 propagate expert uncertainty。** 它只定义 observed-panel outcome；必须有
-   independent repeat-panel subset 才能估 protocol replication。
-3. **四类 uncertainty 不能直接相加。** `U_task+U_judge+U_expert+U_run` 是概念图，不是 variance formula；
-   正式模型要包含 interactions/covariances。
-4. **“minimum release contract”说得过强。** 当前 LP 给出字段的条件性信息价值，没有证明集合最小；应称
-   recommended decision-audit release fields。
-5. **“exact paired interval materially improves precision”要限定。** 只在 exhaustive `N=30,n=12`、对所有
-   admissible 2×2 populations 等权的 diagnostic 中 mean width 更小；不是 uniform dominance，也不是
-   APEX-sized optimality theorem。
-6. **JudgmentBench unresolved 的语义要更细。** 真 gap 在 equivalence band 内，所以 unresolved 是 safe
-   abstention，但正确 target 是 equivalent；必须把 correct resolution、wrong resolution、abstention
-   分开。
-7. **APEX 数量必须绑定来源版本。** live methodology、APEX-Agents paper 和 APEX-Accounting protocol 不应
-   拼成一个似乎永远不变的系统。
-
-### 7.3 附件没有证明、不能写进申请的内容
-
-- 已经找到能节省 Mercor 专家时间的方法；
-- APEX leaderboard 排错或必然发生 rank reversal；
-- three-expert majority 是 ground truth；
-- one favorable 20% audit point 可跨 domain/provider 泛化；
-- recommended fields 在数学上最少；
-- calibrated abstention 已在多种 true-gap regimes 下完成 prospective validation。
-
 ## 8. 辩证判断：还应该改进什么，什么应停止
 
 ### 8.1 已完成、不应无限追加的 public P0
@@ -396,7 +370,8 @@ researcher degrees of freedom。新的 public analysis 只有在能改变 claim 
 2. 把 proposal 改成 observed-panel + protocol-replication design、统一错误控制与真实 expert-minute cost；
    已同步完成，并依据申请 portal 的 **One-Page Proposal** 字段压缩为一页版。
 3. 写成 standalone public manuscript，而不是直接把 proposal 上传 arXiv。
-4. 做最终 license/provenance audit，确保 RuVerBench/JudgmentBench/APEX figures 和 derived tables 可发布。
+4. 已公开精简复现仓库；保持 prompt-free prediction 表与许可边界。新的实验结果需另经审查后发布，
+   不把整个本地目录公开。本轮发现并修复 resolution verifier 未重新计算概率的问题。
 5. proposal 只保留一个中心问题、一个 preliminary figure、三个 aims 和 Mercor-specific deliverables；完整
    定理、LP ladder、negative acquisition result 与 exact-inference implementation 留在技术报告/论文。
 
@@ -404,9 +379,10 @@ researcher degrees of freedom。新的 public analysis 只有在能改变 claim 
 
 **Weeks 1–4 — Reference pilot**
 
-- 冻结 benchmark、close model pair、judge snapshot、run aggregation、`δ0` 与 expert population。
-- 20-task stratified pilot；APEX-Agents 平均 4.06 criteria、两个 model arms、三次评分约为 **487 次
-  individual criterion judgments**，另加预设概率 subset 的独立 repeat panel。
+- 冻结 benchmark、judge snapshot、单条固定输出、`δ0` 与 expert population；model pair 由 calibration
+  数据选择，不能在 held-out 数据上挑最有利的一对。
+- 20-task pilot、2–3 models、每 criterion 3 experts：按 APEX-Agents 平均 k=4.06 规划，约 **487–731 次
+  individual criterion judgments**。这不是 APEX-Accounting 的 k，也不是实测费用。
 - 每个 criterion 保持 3 ratings 以兼容 Mercor protocol，但在全部 tasks 上使用至少 6 位 distinct experts
   的 balanced assignment（可行时），并为 variance components 报 profile/bootstrap uncertainty。三人每题
   不是“只有三个 rater levels”的必要同义词；若实际只能使用三位专家，rater-facet precision 必须降为
@@ -419,12 +395,17 @@ researcher degrees of freedom。新的 public analysis 只有在能改变 claim 
 **Weeks 5–8 — Design comparison**
 
 - calibration tasks 上拟合 risk strata 后冻结。
-- held-out paired tasks 同预算比较：human SRS、full audit、task-PPI、StratPPI、targeted HT/AIPW、
-  Active Statistical Inference/Ao-style method、noisy-judge EIF（假设适配时）。
+- core 预先抽取 **80 个未见 paired tasks 并完整主 panel 标注**，作为回放审计的有限总体。
+- 同预算比较 human paired SRS、task-PPI、StratPPI、一个冻结 active candidate；judge-only 是零审计
+  baseline，full audit 是单独付费的验证 reference，不假装它和 partial audit 同成本。
 - 检查 positive inclusion probabilities、overlap、weight tails、effective sample size、bias/coverage。
-- 审计量必须写成同一单位。例如 40% of 480 tasks 在 4.06 criteria、2 arms、3 ratings 下约 **4,677
-  individual judgments**；APEX-Accounting 的 1,687 criteria x 3 是 **5,061 individual judgments**。
-  不能把 4,677 次评分与 1,687 个 criteria 直接比较。
+- 80-task primary reference 约 **1,949** 次评分；在 calibration 5 个与 held-out 15 个 probability-sampled
+  paired tasks 上另做 independent second panel，约 **487** 次。连同 pilot，core 共 **2,923–3,167**
+  次，另计 QC/rework、专家招募与审查时间。counts 在代码 `fellowship_design_contract()` 统一计算。
+- 全 480-task primary reference 单独就约 **11,693** 次。旧 **4,677** 只是 40% audit 的评分量，
+  不覆盖用来判断 bias/coverage 的 full reference。该 80-task core 是协议可行性研究，不认证 480-task
+  榜单；不能把 illustrative N=480 曲线当作 H=80 的 power calculation。若 pilot 显示无法分辨，应如实
+  报 unresolved；扩大 held-out size 必须在查看其 labels 之前重新预注册并落实资源。
 
 **Weeks 9–12 — Frozen held-out decision**
 
@@ -435,7 +416,7 @@ researcher degrees of freedom。新的 public analysis 只有在能改变 claim 
 **Months 4–6 — Conditional extension**
 
 - 仅在 expert throughput 和 model availability 允许时，增加新 model snapshot 或第二 domain 的 prospective
-  transport。这样三个月保证交付 Aim 1 + held-out Aim 2/3，而不是把不可控 release schedule 写进承诺。
+  transport。12 周是 expert access/throughput 到位后的工作计划，不是对招募和 expert hours 的无条件承诺。
 
 ## 9. 哪些成果不需要 Mercor 数据就能独立发文章
 
@@ -472,11 +453,10 @@ reproduction instructions 和 license/provenance statement。完成这些后，�
 作为 bounded audit/design paper 发 arXiv，并优先考虑 evaluation/measurement workshop 或 benchmark
 methodology venue。
 
-不能直接承诺发布“4,916 条逐实例 predictions + 上游文本”。RuVerBench-created annotations/taxonomy 是
-CC BY-NC 4.0，但其 license 明确说明 mixed files 中的 upstream content 不被统一 relicensed，并要求在
-redistributing derived versions 前逐项检查来源条款。当前安全路线是先发布 code、aggregate tables、hash/
-opaque-ID keyed predictions 与 provenance manifest 的候选包，再完成 upstream 和 provider output terms
-审计；审计未完成前不公开 prompt、reference answer 或混合源文本。
+截至本轮，精简 [GitHub artifact](https://github.com/jy01294776/apex-decision-resolution) 已公开 code、
+aggregate tables 和 4,916 条不含 prompt/justification 的 derived predictions；不是只停留在候选包。
+代码与数据许可分开，上游 mixed-license 文本、provider 原始输出、keys 与内部工作笔记不在发布范围。
+复现包不是 peer review，也不构成独立 manuscript；新上传内容仍需检查来源条款。
 
 NeurIPS 2026 已将原 Datasets & Benchmarks 方向命名为 Evaluations & Datasets，其 scope 很匹配 critical
 evaluation/audit，但本年度截止日已经过去。路线应写成“先发 narrow arXiv；再根据当时开放 call 选择下一届
@@ -489,9 +469,9 @@ NeurIPS Evaluations & Datasets、ACL/EMNLP evaluation track 或 workshop”，�
 - JudgmentBench：是相邻领域 stress test，不是 named-model、multi-expert APEX audit；
 - single favorable StratPPI point：证据不稳定，不能单独成 efficiency paper。
 
-### 9.4 必须依赖 Mercor 的第二篇
+### 9.4 需要新增专家数据的第二篇
 
-只有 Mercor 能补齐：named close-model paired trajectories、task-linked individual expert labels、independent
+Mercor 能以现有设施提供（但并非世界上只有 Mercor 能产生）：named close-model paired trajectories、task-linked individual expert labels、independent
 repeat panels、unreleased/prospective holdout 和实际 expert minutes。第二篇才能检验“在 reference panel
 不确定且允许 abstention 时，哪种 acquisition design 最小化 valid decision 的成本”。
 
@@ -500,7 +480,7 @@ repeat panels、unreleased/prospective holdout 和实际 expert minutes。第二
 ### Novelty
 
 作为“新 estimator”不新；作为 professional-agent benchmark 的 **decision-valid measurement system**，
-novelty 为中上。最强点是把已有但分离的 judge validation、task aggregation、paired audit、expert panel
+novelty 是有边界的应用测量增量，尚不能保证达到任一 venue 的录取标准。最强点是把 judge validation、task aggregation、paired audit、expert panel
 和 business margin 合成一个同 estimand、可失败、可 abstain 的 validation contract。必须继续主动引用
 PPI、StratPPI、Active Statistical Inference、Ao、noisy-judge inference 和 G-theory，避免组合式 novelty。
 
@@ -512,9 +492,9 @@ decision，以及再买哪一个 expert audit 最有价值”的层。
 
 ### Feasibility
 
-三个月 core 可完成，因为方法不再要求建一个庞大 latent-rater platform。20-task panel pilot、一个 close
-pair、有限 baseline stack、一次 frozen prospective run 和明确 failure gate 都有边界。Months 4–6 才扩
-domain、更多 model pairs 或 richer hierarchical model。
+三个月 core 已被缩为 20-task pilot、80-task full-reference validation、20-task repeat subset 和有限 baseline
+stack。它在专家吞吐足够时可执行，但 80 tasks 并不保证分辨 close gaps；宽区间或负面 allocator 结果
+仍是有效交付。Months 4–6 才考虑完整榜单、domain、更多 model pairs 或 richer hierarchical model。
 
 ### 现有证据带给 Mercor 的真实价值
 
@@ -536,7 +516,7 @@ domain、更多 model pairs 或 richer hierarchical model。
 | JudgmentBench data/grain | [JudgmentBench report](judgmentbench_paired_suitability.md) | `src/judgmentbench_paired_gap.py` |
 | decision curve/exact audit | [Decision closure](decision_resolution_closure.md) | `src/decision_resolution_closure.py` |
 | full evidence boundary | [Evidence synthesis](fellowship_evidence_synthesis.md) | local audit + cited source artifacts |
-| application narrative | [Proposal](../../output/proposal.md) | manually curated from canonical evidence |
+| application narrative | [Proposal](../../docs/fellowship_proposal.md) | manually curated from canonical evidence |
 
 核心公开数据来源是 [RuVerBench dataset card](https://github.com/THU-KEG/RuVerBench/blob/main/DATASET_CARD.md)、
 [RuVerBench paper](https://arxiv.org/abs/2606.29920)、
