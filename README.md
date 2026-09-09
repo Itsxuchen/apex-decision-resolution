@@ -1,30 +1,66 @@
 # Reliable Model Comparisons for APEX
 
-This is the public reproducibility artifact for Xu Chen's task-aligned
-expert-audit research proposal. It asks a narrower question than whether an
-LLM judge is accurate on individual criteria: at a fixed expert budget, which
-whole-task model gaps can be declared directionally better, practically
-equivalent, or unresolved?
+Research proposal and public evidence by **Xu Chen** for the Mercor APEX
+Fellowship.
 
-## What this release establishes
+**When does limited expert review support a model comparison, and how sensitive
+is that conclusion to the expert reference?** The proposed study compares audit
+methods on the same frozen model outputs, then uses independent regrading to
+check the stability of the reference. It reports the model gap, its interval,
+whether the evidence supports a practical decision, and the review time used.
 
-- Four complete RuVerBench judge-by-domain populations contain 4,916 binary
-  criterion judgments. Depending on judge and domain, 3.52% to 19.52% of tasks
-  change their all-criteria-met verdict relative to the released reference.
-- On DeepResearch, Gemini 3.1 Pro Preview reaches 93.1% category-macro balanced
-  accuracy while increasing task Pass@1 by 2.11 percentage points. This is not
-  an estimate of APEX bias; it demonstrates that high criterion accuracy alone
-  does not certify a task-level decision margin.
-- Under an explicitly illustrative finite-population design with N=480,
-  pair-discordance q=10%, and a 1-point practical margin, auditing 40%, 60%, and
-  80% of paired tasks requires gaps of approximately 7.9, 5.8, and 4.2 points
-  for 80% correct resolution. At 40%, a 5-point gap resolves only 18% of the
-  time. These values are not APEX estimates; pair-specific discordance must be
-  measured before fixing a budget.
+## Start here
 
-## Reproduce the headline checks
+- **Application:** [proposal v9](docs/fellowship_proposal.md) ·
+  [one-page PDF](docs/fellowship_proposal.pdf).
+- **Reading guide:** [core methods, closest prior work, and an annotated reading sequence](docs/reading_guide.md).
+- **Evidence:** [completed results, limitations, and proposed validation](docs/fellowship_evidence.md).
+- **Detailed report:** [completed analyses and their interpretation](docs/completed_analysis_report.md)
+  (Chinese; also available as a [portable HTML report](docs/completed_analysis_report.html)).
+  The proposal and evidence overview are in English.
 
-Using `uv`:
+## Current fellowship study: audit inference and reference sensitivity
+
+**A — Audit inference.** Compare paired random auditing with appropriate
+prediction-powered baselines and a candidate frozen before held-out evaluation.
+Audit both model outputs on the same sampled task. Evaluate coverage, interval
+width, correct and incorrect decisions, unresolved comparisons, and measured
+expert time at comparable budgets.
+
+**B — Reference sensitivity.** Obtain independent repeat judgments under a
+specified expert protocol. Check how task verdicts, paired model differences,
+and audit conclusions change with the reference. A fixed-panel result and a
+result averaged over a panel-generating process are different targets; regrading
+does not automatically extend the first result's statistical guarantee.
+
+The contribution sought is evidence about **when audit methods support a
+professional model decision and when the reference limits that conclusion**.
+Prediction-powered inference, probability auditing, and human disagreement are
+established ideas. The project does not claim to invent them or presume that a
+selective audit will outperform random auditing.
+
+**C — Conditional extension.** A separate prospective experiment could compare
+additional independent ratings with source-grounded clarification of existing
+acceptance requirements at matched additional expert budgets. It requires a
+professional pilot, independent final evaluation, preservation of the original
+requirements, and complete time accounting. It is not a completed experiment or
+a parallel commitment of the core A+B application.
+
+## What the completed evidence shows
+
+| Evidence | Finding | Interpretation |
+|---|---|---|
+| Four RuVerBench grader/domain populations; 4,916 criterion judgments | Task pass/fail disagreement with the released reference ranges from 3.52% to 19.52%. | Criterion-level performance alone does not certify a whole-task decision. These are not APEX bias estimates. |
+| DeepResearch, Gemini 3.1 Pro Preview | 93.12% category-macro balanced accuracy; task-uniform Mean Criteria shifts by +4.48 pp and all-criteria Pass@1 by +2.11 pp. | Mean Criteria and conjunction answer different questions; neither is universally preferable. |
+| Retrospective audit comparison | No stable advantage over random auditing at two adjacent budgets after matching coverage. | A narrower nominal interval alone is insufficient evidence of efficiency; no expert-hour saving has been established. |
+| Conditional analysis of published APEX aggregates | Six of seven adjacent orderings remain unidentified under the stated sensitivity specification. | This is a conditional information limit, not an observed rank reversal or a confidence interval. |
+
+See the [evidence overview](docs/fellowship_evidence.md) for sources, the
+JudgmentBench stress test, and the separation between completed analyses and
+future expert data collection. The four RuVerBench populations are **grader/domain
+evaluations of fixed outputs**, not four competing solver models.
+
+## Reproduce the public headline checks
 
 ```bash
 uv sync --dev --locked
@@ -32,60 +68,48 @@ uv run verify-apex-resolution
 uv run pytest -q
 ```
 
-Or with an existing Python environment containing NumPy, SciPy, Matplotlib,
-and pytest:
+With an existing environment containing NumPy, SciPy, Matplotlib, and pytest:
 
 ```bash
 python -m src.verify_public_results
 pytest -q
 ```
 
-The verifier recomputes the criterion counts, task-level disagreement,
-Mean-Criteria and Pass@1 distortions, category-macro balanced accuracy, and the
-resolution-curve probabilities by executing the exact calculation, and the conditional
-APEX LP's six-of-seven result by re-solving its 54 scenarios. It exits nonzero if these
-claims drift. It does not recompute the raw-data-dependent retrospective acquisition
-experiments. The previous version only checked saved resolution JSON values; this
-release corrects that reproducibility limitation.
+The [verifier](src/verify_public_results.py) recomputes the RuVerBench headline
+statistics from the [4,916-row derived table](data/derived/judge_predictions.csv),
+executes the illustrative finite-population resolution calculation, and
+re-solves the 54-scenario conditional APEX analysis. These commands require no
+model API credentials. September 8 local verification: **122 tests passed,
+22 skipped** for absent upstream raw data; headline recomputation passed. See the
+[validation record](docs/release_validation.md). These are local checks, not a GitHub
+Actions result for this repository. Raw-data-dependent historical analyses are not all
+regenerated by this command; some tests skip without upstream raw data.
 
-The lockfile was tested in a fresh Python 3.12 environment. Some full-research tests
-skip because mixed-license upstream raw data are intentionally absent. API runners,
-private experiment directories, and a command that regenerates every historical report
-are not part of this release. See [evidence status and design boundary](docs/evidence_readiness.md).
+This repository distributes a public subset of the research workspace:
+application documents, analysis reports, selected derived evidence, and public
+verification code. The reading guide distinguishes current material from
+historical analyses. A report's inclusion does not imply that all its inputs or
+its complete execution environment are distributed here.
 
-## Repository map
+## Related engineering prototype
 
-- `src/`: statistical implementation for aggregation sensitivity, APEX
-  partial-identification LPs, paired finite-population inference, audit-design
-  comparisons, and decision-resolution curves.
-- `tests/`: unit and exhaustive small-population coverage tests.
-- `data/derived/judge_predictions.csv`: 4,916 prompt-free, justification-free
-  derived predictions used for the public-data headline checks.
-- `artifacts/reports/`: machine-readable and narrative outputs.
-- `artifacts/figures/`: final evidence and methods figures.
-- `docs/fellowship_proposal.md`: proposal narrative associated with the
-  artifact.
-- [One-page proposal PDF](docs/fellowship_proposal.pdf), rendered from that Markdown
-  and checked paragraph-by-paragraph against its source.
+The separate [expert-knowledge-transfer prototype](https://github.com/jy01294776/expert-knowledge-transfer-prototype)
+demonstrates synthetic workflow acceptance checks, knowledge-package assembly,
+and recipient-material boundaries. It is an independent engineering artifact.
+It has not demonstrated real-expert knowledge transfer, strong-model G0
+extraction, or an agent's performance gain from using that knowledge. It is not
+an additional experimental arm of this fellowship proposal.
 
-## Evidence and license boundary
+## Evidence and licenses
 
-The released RuVerBench labels are treated as a fixed public reference, not as
-metaphysical truth and not as evidence that experts never disagree. The APEX
-analysis is a partial-identification exercise over published aggregate fields;
-it does not claim an APEX rank reversal. Expert-panel replication and cost
-measurement require newly collected expert data and are proposed work. Mercor has relevant
-infrastructure, but the public experiments have not established Mercor-specific savings.
-
-The proposed core has 20 calibration tasks, 80 fully primary-labeled heldout paired tasks,
-and 20 paired tasks with an independent repeat panel: approximately 2,923–3,167 individual
-criterion ratings at a planning mean of 4.06 criteria/task, before quality control and rework.
-It validates the protocol on the 80-task population, not the full 480-task leaderboard.
-The exact trinary interval conditions on one fixed binary outcome per arm/task and the
-observed expert reference. A repeat subset measures task instability; full-board panel-flip
-probabilities need additional dependence assumptions or replication.
+New professional reference panels, prospective audit comparisons, and measured
+expert labor remain proposed work. Public labels serve as a specified reference;
+they are not evidence of universal expert agreement. The application has not
+established Mercor-specific cost savings.
 
 Code is MIT licensed. `data/derived/` and RuVerBench-created analysis artifacts
-are CC BY-NC 4.0. Raw benchmark content, prompts, model justifications, raw API
-responses, provider usage records, credentials, and internal work notes are not
-included. See `DATA_LICENSE.md` and `THIRD_PARTY_NOTICES.md`.
+are subject to CC BY-NC 4.0. Upstream materials retain their source terms.
+Raw benchmark content, prompts, model justifications, raw API responses,
+provider usage records, credentials, and internal work logs are excluded.
+See [data terms](DATA_LICENSE.md), [source notices](THIRD_PARTY_NOTICES.md), and
+[citation metadata](CITATION.cff).

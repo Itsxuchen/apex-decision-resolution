@@ -1,35 +1,45 @@
-# Reliable Model Comparisons for APEX
+# Reliable Model Comparisons with Expert Review
 
-## Measuring grading uncertainty and the expert review needed to resolve model differences
+## How much review is enough, and does the conclusion survive a new panel?
 
-### The problem
+### Background
 
-An agent leaderboard can rank two models even when its grading process cannot reliably distinguish them. For teams selecting models, this risks treating evaluator noise as a capability gain. Checking whether an LLM judge grades individual rubric criteria correctly does not establish whether a difference in whole-task success rates survives grading errors or a change of expert panel. APEX-Agents illustrates the distinction: it reports 98.5% criterion-level judge accuracy while acknowledging that its one-percentage-point top gap is not statistically significant ([Vidgen et al., 2026](https://arxiv.org/html/2601.14242v3)).
+Professional benchmarks translate expert requirements into scores used to select AI models. Mercor's APEX-Agents 1.1 already combines expert audits, improved specifications and an optimized grader ([Bennett et al., 2026](https://www.mercor.com/blog/introducing-apex-agents-1-1/)). How much review makes a model comparison trustworthy?
 
-> **How much expert review is needed to trust an APEX model comparison?**
+### Problem and research contribution
 
-I will validate an audit workflow for fixed model outputs. Experts review both models on the same tasks; independent repeat panels measure sensitivity to who grades them. With a pre-specified practical margin, the workflow reports A better, B better, equivalent, or unresolved. The testable question is whether task-linked expert validation changes which comparisons can be supported at a given budget—not whether selective auditing must outperform random auditing.
+Criterion accuracy does not establish reliable whole-task comparisons. [Ao et al. (2026)](https://arxiv.org/html/2601.21471v1) develop selective-audit inference with synthetic experiments; [Gao et al. (2026)](https://arxiv.org/html/2608.26638v2) evaluate annotation-efficient comparisons using fixed translation ratings. Human-ranking reproducibility also has precedents ([Riley et al., 2024](https://aclanthology.org/2024.naacl-long.275/)). **I will test when established audit methods remain useful under changing professional references and measured review time.** The contribution is empirical validation of their decision-relevant limits.
 
-### What the preliminary work establishes
+### What our exploratory work establishes
 
-I first tested whether grading errors materially affect whole-task decisions through four complete judge-by-domain evaluations on public [RuVerBench data](https://arxiv.org/abs/2606.29920), totaling 4,916 criterion judgments. Task pass/fail decisions disagreed with the released reference on 3.5% to 19.5% of tasks. On DeepResearch, a judge with 93.1% category-macro balanced accuracy raised Pass@1 by 2.11 percentage points relative to that reference. Strong criterion-level performance can therefore coexist with consequential task-level distortion. These results do not estimate APEX's grading bias.
+Four complete judge/domain evaluations on RuVerBench ([Peng et al., 2026](https://arxiv.org/abs/2606.29920v2)) cover 4,916 grading records across 494 tasks. Task verdicts disagree with released references on **3.5%-19.5%** of tasks. One judge achieved 93.12% category-macro balanced accuracy yet overstated task success by **2.11 percentage points**. Coverage-matched auditing showed no consistent advantage over random review. These findings establish public-data aggregation differences, not APEX bias or expert-hour savings. [Public headline checks](https://github.com/jy01294776/apex-decision-resolution) are reproducible.
 
-Using APEX's own published judge-validation counts, my feasibility analysis left six of seven adjacent leaderboard orderings unidentified under the declared error-rate and dependence assumptions. This is a conditional identification result, not evidence of incorrect rankings. It motivates task-linked expert judgments retained before adjudication.
+### Why Mercor's resources matter
 
-Selective auditing showed no consistent efficiency gain over random whole-task auditing at two adjacent budgets after matching interval coverage. In an illustrative 480-task scenario with 10% paired discordance and a one-point practical margin, a 40% audit required a 7.9-point expert-reference gap for 80% correct resolution. This motivates measuring discordance before fixing a budget. Existing [selective-audit inference](https://arxiv.org/abs/2601.21471) and [prediction-powered evaluation](https://arxiv.org/abs/2608.26638) supply methods; the proposed contribution is their task-aligned, expert-reference validation. [Code and results](https://github.com/jy01294776/apex-decision-resolution) are public.
+Public labels support estimator testing. Professional reference and labor claims require new collection: Mercor can connect frozen paired outputs, qualified reviewers, original task evidence and time records within one occupational workflow. This enables field validation against an optimized incumbent grader; the public-data component can proceed independently.
 
-![Observed RuVerBench task-verdict disagreement (left) and illustrative audit-budget requirements (right); the scenario is not an APEX bias or cost estimate.](../artifacts/figures/fellowship_problem_resolution.png)
+![Proposed study: distinguish fixed-reference audit validity from sensitivity to independently assigned reviewers.](../artifacts/figures/fellowship_audit_reference_v9.png)
 
-### Twelve-week research plan
+### Six-month research milestones
 
-**Weeks 1–4: Establish the expert reference.** Freeze the APEX-Agents version, judge, practical margin, expert population, and one output per model per task. On 20 calibration tasks across two to three models, assign three independent experts per criterion from a balanced pool of at least six, retaining individual labels before majority voting: approximately 487–731 judgments. Select one pair using estimated discordance and predicted resolution at the planned budget; freeze the candidate and evaluation design before revealing held-out labels.
+**Months 1-2: Establish feasibility.** Start with 20 calibration tasks; select one model pair, practical margin and reference protocol. Use discordance and reviewer time to fix validation size and repeat allocation against a precision target. Reproduce random-audit and PPI baselines; freeze one task-residual candidate on development data.
 
-**Weeks 5–8: Compare audit strategies.** Fully label 80 untouched paired tasks for validation. Compare paired random auditing, task-level PPI, StratPPI, and one frozen active candidate, retaining positive inclusion probabilities; judge-only is the unaudited baseline. Add independent second panels on 20 probability-sampled paired tasks across calibration and validation. At 4.06 criteria per task, total labeling is approximately 2,923–3,167 judgments, including the validation reference and repeats, before quality control. This core validates the protocol on the 80-task population, not the full 480-task leaderboard.
+**Months 3-4: Build the validation reference.** Three independent experts review each held-out output: majority vote per criterion, then all-criteria task pass. Preserve individual ratings and time logs. A blinded, independently assigned panel repeats a probability sample of paired tasks under the same protocol. Deliver linked reference data and a labor ledger.
 
-**Weeks 9–12: Test reliability and cost.** Replay probability audits on the fixed validation population. Report bias, coverage, decisions, panel mismatch, and expert minutes. For paired random audits, a valid 95% finite-population interval bounds the unconditional probability of a wrong resolved decision by 5%, conditional on observed expert labels. Candidate coverage is an empirical screen, not this guarantee. Claim statistical efficiency only with <1-point bias, coverage compatible with 95% within 93–97%, and at least 20% narrower intervals at two adjacent coverage-matched budgets; otherwise retain random auditing. Cost savings additionally require measured time reductions at matched decision quality. Repeat subsets estimate task-panel instability; full-benchmark panel-flip probabilities require additional dependence assumptions. Full-board validation and repeated agent runs are contingent Months 4–6 extensions.
+**Months 5-6: Test validity, efficiency and reference sensitivity.** Replay probability audits at predeclared budgets. Report fixed-reference bias, coverage, correct/wrong decisions and unresolved cases; distinguish reference shifts from interval failures. Require comparable reliability before claiming efficiency. Report recorded review effort separately from total validation cost. Small differences may remain unresolved.
 
-### Value to Mercor
+### Research impact and value to Mercor
 
-Mercor's APEX infrastructure can supply paired outputs, independent experts, and labeling-time records. APEX-Accounting's 1,687-criterion, three-expert validation offers relevant infrastructure ([Benchek et al., 2026](https://arxiv.org/html/2607.27189v2)), although estimating panel replication requires new assignments.
+Deliver a reproducible paper and tool reporting the gap, decision, review budget and reference sensitivity. Mercor can use it to prioritize further validation and qualify unsupported comparisons. Negative efficiency findings can identify where random auditing is preferable. Standard-clarification interventions remain a conditional extension.
 
-The deliverable is an auditable comparison report: gap, interval, decision or principled abstention, reference protocol, and measured review cost. Its core value survives a negative acquisition result. Delivery depends on expert throughput; no gain in full-board resolution or expert-hour savings is presumed.
+### References
+
+Bennett, A., et al. (2026). Introducing APEX-Agents 1.1. Mercor, September 8.
+
+Ao, R., et al. (2026). Best Arm Identification with LLM Judges and Limited Human Audits. arXiv:2601.21471v1.
+
+Gao, M., Sicilia, A., & Shi, W. (2026). Which Metrics Save the Most Human Annotation? Prediction-Powered Evaluation and Meta-Evaluation. arXiv:2608.26638v2.
+
+Riley, P., et al. (2024). Finding Replicable Human Evaluations via Stable Ranking Probability. NAACL.
+
+Peng, Y., et al. (2026). Can LLM-as-a-Judge Reliably Verify Rubrics in Agentic Scenarios? arXiv:2606.29920v2.

@@ -1,6 +1,9 @@
 # Evidence status and design boundary
 
-Reviewed September 5, 2026. This release supports a bounded public-data measurement audit
+Reviewed September 8, 2026. The current application is [proposal v9](fellowship_proposal.md),
+combining fixed-reference audit inference with independent-reference sensitivity.
+The prior v6 application is preserved in [history](history/fellowship_proposal_v6.md).
+This release supports a bounded public-data measurement audit
 and a prospective research proposal. It is not evidence of expert-hour savings at Mercor,
 an APEX rank reversal, or a completed peer-reviewed paper.
 
@@ -15,7 +18,7 @@ tested dependency versions; no API credentials are required.
 At N=480, paired discordance=10%, and practical margin=1pp, the conservative exact interval
 requires gaps of 7.9167, 5.8333, and 4.1667pp at audit fractions 40%, 60%, and 80% to reach
 80% correct resolution. A 5pp gap at 40% has probability 0.1786496. These are design
-calculations, not empirical APEX discordance or the power of the proposed 80-task core.
+calculations, not empirical APEX discordance or the power of a professional validation study.
 
 ## Reference and cost scope
 
@@ -25,12 +28,17 @@ outputs and labels. It does not automatically apply to repeated-run averages, Me
 or fresh expert panels; the wrong-decision bound is unconditional over audit samples,
 not conditional on obtaining a resolved decision.
 
-The proposed core uses 20 calibration tasks with two to three models, 80 fully labeled
+The historical v6 workload scenario used 20 calibration tasks with two to three models, 80 fully labeled
 heldout paired tasks, and 20 probability-sampled paired tasks with a second independent
 panel (five calibration and fifteen heldout). At a planning mean k=4.06, this is about
 2,923–3,167 criterion ratings before QC/rework. Full-board primary labeling alone would
 need about 11,693 ratings. The 80-task reference evaluates protocol behavior on that fixed
 population; it does not certify the entire 480-task leaderboard.
+
+V9 retains the 20-task calibration start, then fixes the validation size and
+repeat allocation from measured discordance, time and an explicit precision target.
+The 80/20 figures above are workload illustrations, not the current final sample
+size or an established power calculation.
 
 Repeat subsets estimate task-level panel mismatch and mean paired-contribution changes.
 A full-board panel-flip distribution also depends on cross-task expert dependence and
@@ -43,7 +51,10 @@ The public acquisition tests did not establish a stable gain at two adjacent bud
 
 ## Current and historical reports
 
-- Current: `project_technical_report`, `fellowship_evidence_synthesis`, `p0_resolution_analysis`,
+- Current cross-version guide: [completed analysis report](completed_analysis_report.md)
+  and [fellowship evidence](fellowship_evidence.md).
+- Retained statistical evidence, with the interpretation limits in that guide:
+  `project_technical_report`, `fellowship_evidence_synthesis`, `p0_resolution_analysis`,
   `decision_resolution_closure`, `judgmentbench_paired_suitability`, and conditional `apex_joint_lp`.
 - Partly superseded: raw `aggregation_sensitivity` distortions remain useful; its early pooled
   correction does not match the task-uniform estimand.
