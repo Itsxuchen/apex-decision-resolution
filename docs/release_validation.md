@@ -2,6 +2,13 @@
 
 ## September 10, 2026 — user formatting and archive cleanup
 
+Current formatted application snapshot: [`219454c`](https://github.com/jy01294776/apex-decision-resolution/tree/219454c0cf03c7b2db5b5fffe55da941ace2009b).
+[Proposal PDF](https://github.com/jy01294776/apex-decision-resolution/blob/219454c0cf03c7b2db5b5fffe55da941ace2009b/docs/fellowship_proposal.pdf) ·
+[proposal text](https://github.com/jy01294776/apex-decision-resolution/blob/219454c0cf03c7b2db5b5fffe55da941ace2009b/docs/fellowship_proposal.md) ·
+[English evidence](https://github.com/jy01294776/apex-decision-resolution/blob/219454c0cf03c7b2db5b5fffe55da941ace2009b/docs/fellowship_evidence.md).
+This permalink entry was recorded after the formatting checks; it does not
+change the application content or scientific package.
+
 The current one-page PDF was exported from the applicant's reformatted
 `Mercor_Fellowship_Xu_final.docx`. The Word source was left unchanged. Its body
 matches the preceding final proposal; this update preserves the applicant's
