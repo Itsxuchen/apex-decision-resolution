@@ -1,0 +1,126 @@
+{
+  "date": "2026-09-10",
+  "tested_content_commit": "dc4445d1d49c7a8972366f414cc94616c2073f50",
+  "environment_setup": "uv sync --dev --locked",
+  "python": "3.12.12",
+  "numpy": "2.5.2",
+  "scipy": "1.18.1",
+  "tests": {
+    "command": "python -m pytest -q -ra",
+    "passed": 149,
+    "skipped": 22,
+    "failed": 0,
+    "reported_seconds": 157.6,
+    "skip_reasons": {
+      "raw_RuVerBench_not_included": 19,
+      "raw_JudgmentBench_obtained_separately": 3
+    }
+  },
+  "legacy_headline": {
+    "command": "python -m src.verify_public_results",
+    "passed": true,
+    "process_seconds": 19.809,
+    "scope": "4916-row aggregates; specified resolution scenario; 54 conditional APEX LP scenarios; excludes Figure1B"
+  },
+  "figure": {
+    "figure": "1A and 1B",
+    "input_sha256": "e992336abc17077ff4a0f44a21fbd85561bede812b5eb0c6e2b4a4999db35b3c",
+    "package_sha256": "e83902cd86c1fc48a6b6ef4883992e3f5926dc137d77c40a75edcb1f9d63cab2",
+    "saved_check": {
+      "status": "passed",
+      "mode": "Independent CSV/count/conjunction witness arithmetic; no optimizer called",
+      "unique_releases": 23,
+      "endpoint_witnesses": 874,
+      "witness_reference_bits": 74290,
+      "marginal_count_checks": 6060,
+      "restored_label_checks": 43928,
+      "optimality_scope": "Witness checks establish feasible attained endpoints. Global extrema additionally rely on the MILP solver bound closure, checked afresh only with --recompute."
+    },
+    "panel_a_check": {
+      "status": "passed",
+      "runs": [
+        {
+          "run": "DR Gemini 3.1 Pro",
+          "criteria": 1615,
+          "tasks": 284,
+          "disagreeing_task_verdicts": 10,
+          "disagreement_pct": 3.5211267605633805,
+          "reference_pass_tasks": 28,
+          "judged_pass_tasks": 34,
+          "pass_rate_bias_pp": 2.112676056338028,
+          "category_macro_balanced_accuracy_pct": 93.12003823638125
+        },
+        {
+          "run": "DR Qwen-plus",
+          "criteria": 1615,
+          "tasks": 284,
+          "disagreeing_task_verdicts": 31,
+          "disagreement_pct": 10.915492957746478,
+          "reference_pass_tasks": 28,
+          "judged_pass_tasks": 53,
+          "pass_rate_bias_pp": 8.80281690140845,
+          "category_macro_balanced_accuracy_pct": 83.93651483483436
+        },
+        {
+          "run": "AC Qwen-plus",
+          "criteria": 843,
+          "tasks": 210,
+          "disagreeing_task_verdicts": 41,
+          "disagreement_pct": 19.523809523809526,
+          "reference_pass_tasks": 117,
+          "judged_pass_tasks": 138,
+          "pass_rate_bias_pp": 10.0,
+          "category_macro_balanced_accuracy_pct": 70.33927249224672
+        },
+        {
+          "run": "AC DeepSeek v4-pro",
+          "criteria": 843,
+          "tasks": 210,
+          "disagreeing_task_verdicts": 30,
+          "disagreement_pct": 14.285714285714286,
+          "reference_pass_tasks": 117,
+          "judged_pass_tasks": 115,
+          "pass_rate_bias_pp": -0.9523809523809523,
+          "category_macro_balanced_accuracy_pct": 88.04782577544
+        }
+      ]
+    },
+    "plot_table_check": {
+      "status": "passed",
+      "endpoint_rows": 50,
+      "summary_rows": 5
+    },
+    "recomputation": {
+      "status": "passed",
+      "seconds": 1.0371391659136862,
+      "recomputed_unique_releases": 23,
+      "recomputed_stratum_endpoints": 874,
+      "solver": "scipy.optimize.milp / bundled HiGHS; integer variables; mip_rel_gap=0; status=0; absolute objective-gap check <=1e-7",
+      "python": "3.12.12",
+      "numpy": "2.5.2",
+      "scipy": "1.18.1",
+      "scope": "All selected Figure 1B endpoints, not the other F27 runs/fractions, JudgmentBench, old conditional APEX LP, paid graders, or professional study."
+    },
+    "seconds": 1.231227083131671
+  },
+  "document": {
+    "date": "2026-09-10",
+    "page_count": 1,
+    "all_final_docx_body_text_in_pdf": true,
+    "source_preserved_except_declared_f27_correction": true,
+    "body_font_pt": [
+      10.0
+    ],
+    "figure_width_in": 7.3,
+    "figure_height_in": 1.65,
+    "caption_font_pt": 9,
+    "footer_exact_match": true,
+    "github_hyperlink_retained": true,
+    "visual_review": "Passed: final page, figure labels, readable caption and footer; no overlap or clipping."
+  },
+  "preservation_during_checks": {
+    "tracked_files_checked": 89,
+    "changed": []
+  },
+  "scope": "Local locked-environment checks on the stated commit, not GitHub Actions or prospective expert validation."
+}

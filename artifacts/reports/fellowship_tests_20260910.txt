@@ -1,0 +1,27 @@
+................................................................s....... [ 42%]
+...........ss.....................sssssssss............................. [ 84%]
+.............sssssss.ss..s.                                              [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_decision_resolution_closure.py:79: raw JudgmentBench tables are obtained separately from the authors
+SKIPPED [1] tests/test_judgmentbench_paired_gap.py:15: raw JudgmentBench tables are obtained separately from the authors
+SKIPPED [1] tests/test_judgmentbench_paired_gap.py:31: raw JudgmentBench tables are obtained separately from the authors
+SKIPPED [1] tests/test_predict_then_check.py:162: raw RuVerBench data not present
+SKIPPED [1] tests/test_predict_then_check.py:155: raw RuVerBench data not present
+SKIPPED [1] tests/test_predict_then_check.py:145: raw RuVerBench data not present
+SKIPPED [1] tests/test_predict_then_check.py:149: raw RuVerBench data not present
+SKIPPED [1] tests/test_predict_then_check.py:138: raw RuVerBench data not present
+SKIPPED [1] tests/test_predict_then_check.py:185: raw RuVerBench data not present
+SKIPPED [1] tests/test_predict_then_check.py:205: raw RuVerBench data not present
+SKIPPED [1] tests/test_predict_then_check.py:177: raw RuVerBench data not present
+SKIPPED [1] tests/test_predict_then_check.py:193: raw RuVerBench data not present
+SKIPPED [1] tests/test_rho_power.py:149: raw RuVerBench data not present
+SKIPPED [1] tests/test_rho_power.py:140: raw RuVerBench data not present
+SKIPPED [1] tests/test_rho_power.py:135: raw RuVerBench data not present
+SKIPPED [1] tests/test_rho_power.py:153: raw RuVerBench data not present
+SKIPPED [1] tests/test_rho_power.py:160: raw RuVerBench data not present
+SKIPPED [1] tests/test_rho_power.py:172: raw RuVerBench data not present
+SKIPPED [1] tests/test_rho_power.py:126: raw RuVerBench data not present
+SKIPPED [1] tests/test_rho_power.py:209: raw RuVerBench data not present
+SKIPPED [1] tests/test_rho_power.py:201: raw RuVerBench data not present
+SKIPPED [1] tests/test_rho_power.py:249: raw RuVerBench data not present
+149 passed, 22 skipped in 157.60s (0:02:37)
