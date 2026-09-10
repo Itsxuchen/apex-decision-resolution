@@ -308,6 +308,8 @@
 
 ### F27：RuVerBench 的真实披露回放改变合取识别
 
+**2026-09-10 公开补充：**当前 proposal 的 Fig. 1B（DR Gemini、五个选定阶段）现已公开必要输入、十个顺序、逐顺序端点、见证和重新求解入口，见[英文证据索引](fellowship_evidence.md#figure-1b-what-is-restored-and-what-the-range-means)。下文提到未分发的是原始完整四运行 F27 报告；不能据此误读为当前 Fig. 1B 仍只能重画数值。原分析与历史核验记录保留。
+
 **输入／方法：**固定四运行全部参考位、机器位、任务结构与分组；D0 已包含 k-specific confusion counts 和 judged task map，D1 再加 criterion-category counts，然后按 10 个预设嵌套随机顺序恢复 0／10／25／50／75／100% 任务链接。用二元补全优化求 reference Pass@1 端点，Mean Criteria 作线性控制。
 
 **结果：**DR Gemini feasible width 从 D0 的 12.676pp 到 D1 的 10.915pp；50% 链接平均 5.141pp，75% 为 1.655pp。75% 时三个运行在 10/10 顺序识别 correction sign，AC DeepSeek 为 0/10；全部链接恢复后四运行的精确参考分数恢复。线性控制在这里始终 point-identified。

@@ -1,5 +1,9 @@
 # Evidence status and design boundary
 
+This is the September 8 design-status record. The [current proposal](fellowship_proposal.md)
+and [current evidence index](fellowship_evidence.md) control the September 10
+application; earlier candidate and sample-allocation discussions below are historical.
+
 Reviewed September 8, 2026. The current application is [proposal v9](fellowship_proposal.md),
 combining fixed-reference audit inference with independent-reference sensitivity.
 The prior v6 application is preserved in [history](history/fellowship_proposal_v6.md).
