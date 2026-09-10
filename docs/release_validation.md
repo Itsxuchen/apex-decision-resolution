@@ -1,9 +1,40 @@
 # Final application snapshot and validation
 
-## September 10, 2026 — final supplied proposal and Figure 1 reproduction
+## September 10, 2026 — user formatting and archive cleanup
 
-Application content was frozen and tested at
-[`dc4445d`](https://github.com/jy01294776/apex-decision-resolution/tree/dc4445d1d49c7a8972366f414cc94616c2073f50). Stable application files:
+The current one-page PDF was exported from the applicant's reformatted
+`Mercor_Fellowship_Xu_final.docx`. The Word source was left unchanged. Its body
+matches the preceding final proposal; this update preserves the applicant's
+paragraph indents and italic figure caption. Markdown uses the same text.
+
+The applicant's commit
+[`0f07d93`](https://github.com/jy01294776/apex-decision-resolution/commit/0f07d93edfd2a67479d3c2a6a14b6f8e6769344d)
+already removed the four old proposal files from the current repository. This
+update removes the remaining archive links and labels the retained design notes
+as historical. The old proposal directory is absent from this release.
+
+Checks performed for this update:
+
+- Rendered and visually inspected the complete one-page PDF: title, body,
+  7.3-inch double-panel figure, readable caption and footer are intact.
+- Matched every Word body paragraph and the footer to the exported PDF; verified
+  the GitHub hyperlink and identical local/public PDF and Markdown files.
+- Checked the relative file links and relevant heading anchors in the README,
+  proposal, English evidence, design-status note and validation record.
+- Confirmed that all 72 tracked scientific source, test, data, artifact and
+  dependency files are unchanged relative to `0f07d93`; checked diff whitespace.
+
+No scientific experiments or test suite were rerun for this formatting and
+navigation update. The **149 passed / 22 skipped** result below belongs to
+`dc4445d`; its date, result and scope have not been refreshed. No fellowship
+application was submitted.
+
+---
+
+## September 10, 2026 — earlier content freeze and Figure 1 reproduction
+
+The earlier application content and scientific package were frozen and tested at
+[`dc4445d`](https://github.com/jy01294776/apex-decision-resolution/tree/dc4445d1d49c7a8972366f414cc94616c2073f50). Files at that tested checkpoint:
 [proposal PDF](https://github.com/jy01294776/apex-decision-resolution/blob/dc4445d1d49c7a8972366f414cc94616c2073f50/docs/fellowship_proposal.pdf) ·
 [proposal text](https://github.com/jy01294776/apex-decision-resolution/blob/dc4445d1d49c7a8972366f414cc94616c2073f50/docs/fellowship_proposal.md) ·
 [English evidence](https://github.com/jy01294776/apex-decision-resolution/blob/dc4445d1d49c7a8972366f414cc94616c2073f50/docs/fellowship_evidence.md) ·
@@ -16,8 +47,8 @@ The supplied Word body is the final source. Figure 1 was redesigned to fit
 remains 10 pt. The screenshot footer was restored. One scientific clarification
 narrows the claim to the disclosed summaries and describes restoring reference
 labels to known task slots; D0 already contains the machine task map. The final
-PDF, Word and Markdown preserve the rest of the supplied body. The prior public
-v9 is preserved in [history](history/fellowship_proposal_v9_20260908.pdf).
+PDF, Word and Markdown preserve the rest of the supplied body. Old proposal files
+were subsequently removed from the current repository on September 10.
 
 The public entry now follows current proposal → completed evidence → proposed
 professional study → reproduction. Chinese notes and the detailed inventory
@@ -64,8 +95,10 @@ numbers and original scope; it does not certify this later revision.
 
 ## Preserved September 8 record
 
-Reviewed September 8, 2026. This update replaces the reviewer-facing proposal
-with v9 and preserves the previous public v6 in `docs/history/`.
+Reviewed September 8, 2026. At that time, the update replaced the reviewer-facing
+proposal with v9 and archived the prior v6. The old proposal files were later
+removed from the current repository on September 10. The checks below describe
+the September 8 state.
 
 ### Scope of the update
 

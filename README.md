@@ -110,8 +110,8 @@ snapshot.
 - [Conditional APEX LP sensitivity analysis](artifacts/reports/apex_joint_lp.md)
   and [JudgmentBench paired-data stress test](artifacts/reports/judgmentbench_paired_suitability.md).
   Neither is a substitute for the fixed-label Fig. 1B replay.
-- [Historical proposal versions](docs/history/) and
-  [earlier evidence-readiness record](docs/evidence_readiness.md).
+- [Earlier evidence-readiness record](docs/evidence_readiness.md).
+  This is a historical design note, not an additional proposal.
 
 </details>
 

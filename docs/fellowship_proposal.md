@@ -14,7 +14,7 @@ Using 284 DeepResearch tasks and 210 AgenticCoding tasks from RuVerBench (Peng e
 
 ![Figure 1: task verdict disagreement and fixed-label disclosure replay](../artifacts/figures/fellowship_figure1_final.png)
 
-Fig. 1. A: Task disagreement with released references (n tasks); DR = DeepResearch, AC = AgenticCoding. B: Mean range width across ten fixed orders, with labels fixed (DR/Gemini); D0 gives summary counts, D1 adds category counts, then task links are restored. Feasible ranges are not confidence intervals; link restoration is not an expert-review budget.
+*Fig. 1. A: Task disagreement with released references (n tasks); DR = DeepResearch, AC = AgenticCoding. B: Mean range width across ten fixed orders, with labels fixed (DR/Gemini); D0 gives summary counts, D1 adds category counts, then task links are restored. Feasible ranges are not confidence intervals; link restoration is not an expert-review budget.*
 
 ## Proposed Approach
 

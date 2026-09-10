@@ -4,9 +4,10 @@ This is the September 8 design-status record. The [current proposal](fellowship_
 and [current evidence index](fellowship_evidence.md) control the September 10
 application; earlier candidate and sample-allocation discussions below are historical.
 
-Reviewed September 8, 2026. The current application is [proposal v9](fellowship_proposal.md),
-combining fixed-reference audit inference with independent-reference sensitivity.
-The prior v6 application is preserved in [history](history/fellowship_proposal_v6.md).
+The September 8 proposal combined fixed-reference audit inference with
+independent-reference sensitivity. The old proposal files were removed from the
+current repository on September 10; the design assumptions below remain a
+historical record, not the current application protocol.
 This release supports a bounded public-data measurement audit
 and a prospective research proposal. It is not evidence of expert-hour savings at Mercor,
 an APEX rank reversal, or a completed peer-reviewed paper.
