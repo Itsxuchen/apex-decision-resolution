@@ -1,20 +1,32 @@
 # When Do Agent Benchmark Scores Support a Model Comparison?
 
-**Xu Chen — Fellowship proposal and preliminary research evidence**
+**Reproducible research on grading error, task verdicts, and comparison uncertainty**
 
-This project studies whether limited expert review can support a professional
-agent comparison, and how sensitive that support is to independent expert
-re-evaluation.
+APEX Decision Resolution studies how criterion-level grading errors propagate
+to task pass/fail outcomes, and what released evaluation information can
+establish about model comparisons.
 
-The repository contains completed public-data analyses. The paired professional
-study and independent expert re-evaluation are proposed work.
+The repository contains completed public-data analyses, partial-identification
+and paired-data diagnostics, and offline reproduction tools. Its results use
+fixed released references and saved judge predictions.
 
 **Start here:**
-[Current one-page proposal (PDF)](docs/fellowship_proposal.pdf) ·
 [Evidence and limitations](docs/fellowship_evidence.md) ·
-[Reproduce public results](#reproduce-public-results)
+[Reproduce public results](#reproduce-public-results) ·
+[Release validation](docs/release_validation.md)
 
-## Preliminary evidence
+## Evaluation tools
+
+- Recompute criterion-level agreement and task-verdict disagreement on the
+  same released outputs.
+- Check feasible reference-pass-rate ranges as category counts and within-task
+  reference-label links are disclosed.
+- Inspect conditional APEX leaderboard bounds and paired JudgmentBench
+  sensitivity analyses under their stated assumptions.
+- Verify saved endpoints, completion witnesses, source-derived tables, and
+  plotted summaries; optionally re-solve the included Figure 1B endpoints.
+
+## Public-data results
 
 ![Figure 1. Task-verdict disagreement and fixed-label information-disclosure replay.](artifacts/figures/fellowship_figure1_final.png)
 
@@ -40,26 +52,22 @@ efficiency advantage over random review**. The [English evidence
 page](docs/fellowship_evidence.md) gives every plotted value, definitions,
 source files, and the negative-result boundary.
 
-## What the fellowship would add
+## Evidence policy
 
-Within one APEX occupation, the study would compare **two models on identical
-tasks**, with outputs and scoring rules fixed. A complete expert reference would
-support held-out validation of **random paired review, paired PPI++, and paired
-StratPPI**. A pilot would set sample sizes, precision targets, expected review-time
-budgets, and a practical-equivalence margin before the main evaluation.
+Every reported claim maps to a validated artifact.
 
-A second, blinded expert panel would re-evaluate a randomly selected subset of
-paired tasks. Comparing the panels on those same tasks would distinguish
-sampling uncertainty under the first reference from sensitivity to independent
-re-evaluation. Review time would be recorded; reconstructed audit costs would be
-reported separately from the cost of building the complete validation reference.
+- Reported results link to source tables, definitions, reproduction commands,
+  and dated validation records.
+- Negative results and unresolved comparisons remain visible.
+- Fixed-reference identification ranges, sampling uncertainty, and sensitivity
+  to a new expert reference are distinct evaluation quantities.
+- Claims about professional model rankings or expert-review savings require
+  corresponding evaluation records and measured review costs.
 
-The intended outputs are linked expert-evaluation records, an audit toolkit, and
-a research manuscript. For Mercor, the study would identify which conclusions a
-review budget supports and what remains unresolved. A sufficiently precise
-negative result is informative; success does not require a ranking change or an
-efficiency gain. See the [current proposal](docs/fellowship_proposal.md) for the
-three study phases.
+Independent expert re-evaluation and a paired professional study remain
+research extensions. They would require new reference judgments, fixed scoring
+rules, and prespecified validation targets; the current package supplies
+public-data evidence and tools for examining those questions.
 
 ## Reproduce public results
 
@@ -90,7 +98,7 @@ The [release validation record](docs/release_validation.md) records the date,
 commands, revision, and actual results of checks. Its September 8 result of
 122 passed / 22 skipped belongs to that earlier release; it is not automatically
 a test result for later commits. Local checks are distinguished from GitHub
-Actions. Use the commit permalinks recorded there to identify the application
+Actions. Use the commit permalinks recorded there to identify the validated
 snapshot.
 
 ## Supplementary notes and data terms
@@ -99,9 +107,8 @@ snapshot.
 <summary>Research notes, detailed inventory, and earlier analyses</summary>
 
 - [**Literature reading notes — Chinese; background for research development**](docs/reading_guide.md).
-  These include earlier design alternatives; they are not additional commitments
-  of the current proposal. The small set of current core sources and their roles
-  is summarized in [English on the evidence page](docs/fellowship_evidence.md#core-sources-and-their-role-in-this-proposal).
+  These preserve earlier design alternatives. The core sources and their roles
+  are summarized in [English on the evidence page](docs/fellowship_evidence.md#core-sources-and-their-role-in-this-proposal).
 - [**Detailed analysis inventory — Chinese; includes historical and out-of-scope analyses**](docs/completed_analysis_report.md)
   ([September 8 HTML snapshot](docs/completed_analysis_report.html)). It preserves current evidence,
   negative results, withdrawals, and historical analyses. It is not uniformly
@@ -111,7 +118,7 @@ snapshot.
   and [JudgmentBench paired-data stress test](artifacts/reports/judgmentbench_paired_suitability.md).
   Neither is a substitute for the fixed-label Fig. 1B replay.
 - [Earlier evidence-readiness record](docs/evidence_readiness.md).
-  This is a historical design note, not an additional proposal.
+  This preserves historical design assumptions and evidence status.
 
 </details>
 
