@@ -7,7 +7,7 @@ authors:
     given-names: Xu
 year: 2026
 license: MIT
-repository-code: "https://github.com/jy01294776/apex-decision-resolution"
+repository-code: "https://github.com/Itsxuchen/apex-decision-resolution"
 abstract: >-
   Reproducibility artifact for task-aligned decision resolution, identification
   bounds, paired finite-population inference, and expert-audit design in
